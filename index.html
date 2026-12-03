@@ -155,15 +155,15 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 <section class="features">
 <div class="container">
 <h2>Platform Capabilities</h2>
-<p class="subtitle">23 repositories, 21 of them in Rust.</p>
+<p class="subtitle">23 product modules, 21 of them implemented in Rust.</p>
 <div class="feature-grid">
-<div class="feature-card"><h3>Natural Language Analysis</h3><p>The agent turns your question into calls to 41 geospatial tools. Sibyl runs the agent loop and keeps each session's history in SQLite, and geolang serves and runs the tools.</p></div>
+<div class="feature-card"><h3>Natural Language Analysis</h3><p>The agent turns questions into geospatial tool calls. Sibyl runs the agent loop and keeps session history in SQLite. GeoLang advertises and runs the tools available on each installation.</p></div>
 <div class="feature-card"><h3>The agent drives the viewer (AG-UI)</h3><p>Every run carries the map state and the viewer's own action catalogue, so the agent runs the panels you would have clicked. Its answers come back as a UI spec the viewer renders: a map of named layers with colours or a shading column, an output image, or a table.</p></div>
 <div class="feature-card"><h3>Enterprise Geodatabase</h3><p>Git-like versioning for spatial data. Branch, commit, merge, diff. Role-based access, OIDC SSO. PostGIS-powered. Every mutation that answers 2xx writes an audit row, readable at <code>/api/v1/audit</code> by an instance admin.</p></div>
 <div class="feature-card"><h3>Live Collaboration</h3><p>Agora holds a shared map as one document of layers, annotations, bookmarks and comments, orders every edit and fans it out to everyone viewing. Per-document members, share links and comment mentions. Taking back your own last edit is the viewer's, not the server's.</p></div>
 <div class="feature-card"><h3>ArcGIS Migration</h3><p>Verne inventories a KML/KMZ, Esri file geodatabase, or hosted ArcGIS feature service and reports, item by item, what GeoLang holds faithfully, approximates, or has no home for. It then extracts features, semantics, and attachments and loads them into the geodatabase. The source is never written to.</p></div>
 <div class="feature-card"><h3>Geoprocessing</h3><p>Ptolemy runs clip, intersect, difference, dissolve, spatial join, voronoi, convex hull, centroid, nearest neighbour, distance matrix, contour, merge, split, simplify and densify on a branch, and buffer as an analytics route. Geodukt's REST service exposes buffer, centroid, clip, dissolve, and simplify as GP-as-a-service.</p></div>
-<div class="feature-card"><h3>3D Tiles</h3><p>TileTopia tiles point clouds, meshes (glTF, glb, OBJ, FBX, DAE, CityGML) and IFC with its own tiler, and GeoJSON, GeoPackage and KML through mago-3d-tiler. Mesh tile geometry is compressed with meshopt by default or Draco, and textures can be written as KTX2. Quantized-mesh terrain from a DEM, an uploaded DEM or a prebuilt bundle, and XYZ imagery tiles from an uploaded georeferenced GeoTIFF, COG, JPEG or PNG. IFC tiles carry each element's GlobalId, so a picked tile feature reads its id back.</p></div>
+<div class="feature-card"><h3>3D Tiles</h3><p>TileTopia tiles point clouds, meshes and IFC with its own tiler and vector formats through mago-3d-tiler. It serves quantized-mesh terrain and XYZ imagery, and IFC tiles carry each element's GlobalId. See <a href="https://geolang.github.io/tiletopia/#input-formats">TileTopia's input formats</a>.</p></div>
 <div class="feature-card"><h3>Routing &amp; Network Analysis</h3><p>Shortest path, isochrones, network graph analytics (OD matrix, centrality, connected components). OpenStreetMap-powered.</p></div>
 <div class="feature-card"><h3>Field Collection</h3><p>Collecta is the server: XLSForm import, 21 field types, SQLite persistence, an offline sync queue in the CLI client, and media attachments. ODK Collect fills the forms in over an OpenRosa layer, and publishing a form writes its submissions into a Ptolemy dataset. A field app of our own is on the roadmap.</p></div>
 <div class="feature-card"><h3>Mobile SDK</h3><p>Rust-native mobile SDK, Android only. The Android library fetches tiles over HTTP and draws on Canvas, including MVT. There is no GPU backend and no iOS binding.</p></div>
@@ -178,9 +178,9 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 <section class="pricing" id="pricing">
 <div class="container">
 <h2>Pricing</h2>
-<p class="subtitle">Self-hosted, AGPL-3.0. There is no managed plan yet.</p>
+<p class="subtitle">Self-host the open-source platform from published images.</p>
 <div class="pricing-grid">
-<div class="price-card"><h3>Community</h3><div class="price">$0</div><p class="period">forever, AGPL-3.0</p><ul><li>Self-hosted from published container images</li><li>Source is public on GitHub</li><li>No public hosted instance yet</li></ul><a href="https://github.com/GeoLang" class="outline">Get Started</a></div>
+<div class="price-card"><h3>Community</h3><div class="price">$0</div><p class="period">to self-host</p><ul><li>Published container images</li><li>Source and component licenses on GitHub</li></ul><a href="https://github.com/GeoLang" class="outline">Get Started</a></div>
 </div>
 </div>
 </section>
@@ -219,14 +219,12 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 <section class="cta">
 <div class="container">
 <h2>Ready to simplify GIS?</h2>
-<p>The release bundle runs the whole platform from published images, with no source checkout and no build.</p>
+<p>The release bundle runs the platform from published images with Docker Engine and Compose v2. The example setup uses Bash, <code>openssl</code>, <code>curl</code>, and GNU <code>md5sum</code>.</p>
 <div class="hero-cta">
 <a href="https://github.com/GeoLang/viewtopia/releases/latest" class="btn-primary">Download the Release Bundle</a>
 </div>
 <p style="margin-top:20px;font-family:monospace;color:var(--muted);font-size:.9rem">
-tar xzf geolang-platform-v0.2.0.tar.gz<br>
-cd geolang-platform-v0.2.0<br>
-<span style="color:var(--accent);"># then follow README.md: two secrets, an OSM extract, docker compose up</span>
+<span style="color:var(--accent);"># Unpack the geolang-platform bundle and follow its README.</span>
 </p>
 </div>
 </section>
