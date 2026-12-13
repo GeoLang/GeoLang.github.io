@@ -94,7 +94,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 <div class="container">
 <h1>GeoLang</h1>
 <p class="tagline">Enterprise GIS. Natural Language.</p>
-<p class="sub">Ask questions in plain English. Get a map, a table or an image back. No GIS training. No expensive licenses.</p>
+<p class="sub">Explore and share spatial data in the browser. Connect a model to ask questions and draw analysis results on the map.</p>
 <div class="hero-cta">
 <a href="#pricing" class="btn-primary">Get Started Free</a>
 <a href="/docs/" class="btn-secondary">Developer Docs</a>
@@ -106,7 +106,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 <section class="demo">
 <div class="container">
 <h2>What a Prompt Looks Like</h2>
-<p>A mock-up, not a captured session. The agent answers with a map of named layers, an image, or a table.</p>
+<p>Illustrated example using synthetic parcel data. This analysis requires a configured model and parcel attributes for zoning and lot coverage.</p>
 <div class="demo-box">
 <div class="demo-prompt">Show me all parcels within 500m of the new transit stop that are zoned commercial and under 50% lot coverage</div>
 <div class="demo-response">
@@ -127,25 +127,22 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 
 <section class="compare">
 <div class="container">
-<h2>Traditional GIS vs GeoLang</h2>
+<h2>Ways to use GeoLang</h2>
 <div class="compare-grid">
 <div class="compare-card old">
-<h3>The Old Way</h3>
+<h3>In the browser</h3>
 <ul>
-<li>Paid licences, priced per seat</li>
-<li>Training before you are productive</li>
-<li>A GIS specialist runs each analysis</li>
-<li>Vendor lock-in to proprietary formats</li>
+<li>Open local files and explore 2D and 3D maps</li>
+<li>Analyze layers with browser tools and spatial SQL</li>
+<li>Export maps and supported spatial formats</li>
 </ul>
 </div>
 <div class="compare-card new">
-<h3>The GeoLang Way</h3>
+<h3>With a self-hosted stack</h3>
 <ul>
-<li>Free to self-host from published images. No public hosted instance yet</li>
-<li>Type the question in plain English</li>
-<li>Anyone on the team can ask spatial questions</li>
-<li>Open formats, open source, no lock-in</li>
-<li>Real-time collaboration, web-native</li>
+<li>Share and edit live maps with Agora</li>
+<li>Store and version datasets in PostGIS with Ptolemy</li>
+<li>Configure a local or cloud model for chat</li>
 </ul>
 </div>
 </div>
@@ -155,15 +152,15 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 <section class="features">
 <div class="container">
 <h2>Platform Capabilities</h2>
-<p class="subtitle">23 product modules, 21 of them implemented in Rust.</p>
+<p class="subtitle">These capabilities span the source repositories. The Compose files inside each preview archive identify the services and versions it includes.</p>
 <div class="feature-grid">
 <div class="feature-card"><h3>Natural Language Analysis</h3><p>The agent turns questions into geospatial tool calls. Sibyl runs the agent loop and keeps session history in SQLite. GeoLang advertises and runs the tools available on each installation.</p></div>
-<div class="feature-card"><h3>The agent drives the viewer (AG-UI)</h3><p>Every run carries the map state and the viewer's own action catalogue, so the agent runs the panels you would have clicked. Its answers come back as a UI spec the viewer renders: a map of named layers with colours or a shading column, an output image, or a table.</p></div>
-<div class="feature-card"><h3>Enterprise Geodatabase</h3><p>Git-like versioning for spatial data. Branch, commit, merge, diff. Role-based access, OIDC SSO. PostGIS-powered. Every mutation that answers 2xx writes an audit row, readable at <code>/api/v1/audit</code> by an instance admin.</p></div>
+<div class="feature-card"><h3>Agent-controlled map</h3><p>ViewTopia sends a map snapshot and a catalog of supported actions with each chat turn. The agent can change the view and add result layers. Text replies render as Markdown.</p></div>
+<div class="feature-card"><h3>Versioned PostGIS</h3><p>Ptolemy branches, commits, merges and diffs spatial datasets. It provides resource roles, Keycloak-based OIDC, and an admin audit log for successful API mutations.</p></div>
 <div class="feature-card"><h3>Live Collaboration</h3><p>Agora holds a shared map as one document of layers, annotations, bookmarks and comments, orders every edit and fans it out to everyone viewing. Per-document members, share links and comment mentions. Taking back your own last edit is the viewer's, not the server's.</p></div>
-<div class="feature-card"><h3>ArcGIS Migration</h3><p>Verne inventories a KML/KMZ, Esri file geodatabase, or hosted ArcGIS feature service and reports, item by item, what GeoLang holds faithfully, approximates, or has no home for. It then extracts features, semantics, and attachments and loads them into the geodatabase. The source is never written to.</p></div>
+<div class="feature-card"><h3>ArcGIS interoperability</h3><p>Verne inspects KML/KMZ, Esri file geodatabases and ArcGIS feature and map services. It reports fidelity and can extract supported data and attachments from geodatabases and services for loading into Ptolemy. KML/KMZ support covers inspection.</p></div>
 <div class="feature-card"><h3>Geoprocessing</h3><p>Ptolemy runs clip, intersect, difference, dissolve, spatial join, voronoi, convex hull, centroid, nearest neighbour, distance matrix, contour, merge, split, simplify and densify on a branch, and buffer as an analytics route. Geodukt's REST service exposes buffer, centroid, clip, dissolve, and simplify as GP-as-a-service.</p></div>
-<div class="feature-card"><h3>3D Tiles</h3><p>TileTopia tiles point clouds, meshes and IFC with its own tiler and vector formats through mago-3d-tiler. It serves quantized-mesh terrain and XYZ imagery, and IFC tiles carry each element's GlobalId. See <a href="https://geolang.github.io/tiletopia/#input-formats">TileTopia's input formats</a>.</p></div>
+<div class="feature-card"><h3>3D Tiles</h3><p>TileTopia tiles point clouds and meshes and serves quantized-mesh terrain. The current source adds IFC element coordination and XYZ imagery endpoints. See <a href="https://geolang.github.io/tiletopia/#input-formats">TileTopia's input formats</a>.</p></div>
 <div class="feature-card"><h3>Routing &amp; Network Analysis</h3><p>Shortest path, isochrones, network graph analytics (OD matrix, centrality, connected components). OpenStreetMap-powered.</p></div>
 <div class="feature-card"><h3>Field Collection</h3><p>Collecta is the server: XLSForm import, 21 field types, SQLite persistence, an offline sync queue in the CLI client, and media attachments. ODK Collect fills the forms in over an OpenRosa layer, and publishing a form writes its submissions into a Ptolemy dataset. A field app of our own is on the roadmap.</p></div>
 <div class="feature-card"><h3>Mobile SDK</h3><p>Rust-native mobile SDK, Android only. The Android library fetches tiles over HTTP and draws on Canvas, including MVT. There is no GPU backend and no iOS binding.</p></div>
@@ -177,10 +174,10 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 
 <section class="pricing" id="pricing">
 <div class="container">
-<h2>Pricing</h2>
-<p class="subtitle">Self-host the open-source platform from published images.</p>
+<h2>Self-hosted preview</h2>
+<p class="subtitle">Run the released components from container images.</p>
 <div class="pricing-grid">
-<div class="price-card"><h3>Community</h3><div class="price">$0</div><p class="period">to self-host</p><ul><li>Published container images</li><li>Source and component licenses on GitHub</li></ul><a href="https://github.com/GeoLang" class="outline">Get Started</a></div>
+<div class="price-card"><h3>Community release</h3><p>No GeoLang software license fee. You supply the infrastructure, data and any model or map provider accounts your deployment uses.</p><a href="https://github.com/GeoLang/viewtopia/releases" class="outline">View releases</a></div>
 </div>
 </div>
 </section>
@@ -201,7 +198,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 <a class="stack-item" href="https://geolang.github.io/fluvius"><div><div class="name">Fluvius</div><div class="desc">Real-time geospatial stream processing</div></div></a>
 <a class="stack-item" href="https://github.com/GeoLang/geoplumb"><div><div class="name">Geoplumb</div><div class="desc">Windowed raster, vector, point cloud compute + tiles</div></div></a>
 <a class="stack-item" href="https://geolang.github.io/agora"><div><div class="name">Agora</div><div class="desc">Live map collaboration</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/verne"><div><div class="name">Verne</div><div class="desc">Migration from ArcGIS, KML, file geodatabases</div></div></a>
+<a class="stack-item" href="https://geolang.github.io/verne"><div><div class="name">Verne</div><div class="desc">ArcGIS and FileGDB extraction, KML/KMZ inventory</div></div></a>
 <a class="stack-item" href="https://geolang.github.io/projicio"><div><div class="name">Projicio</div><div class="desc">CRS transforms</div></div></a>
 <a class="stack-item" href="https://geolang.github.io/jung"><div><div class="name">Jung</div><div class="desc">Cartographic rendering + symbology</div></div></a>
 <a class="stack-item" href="https://geolang.github.io/geogit"><div><div class="name">GeoGit</div><div class="desc">Versioned geodata</div></div></a>
@@ -219,9 +216,9 @@ footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color
 <section class="cta">
 <div class="container">
 <h2>Ready to simplify GIS?</h2>
-<p>The release bundle runs the platform from published images with Docker Engine and Compose v2. The example setup uses Bash, <code>openssl</code>, <code>curl</code>, and GNU <code>md5sum</code>.</p>
+<p>Download the preview bundle and follow the README inside the archive. Setup uses Docker Engine and Compose v2, Bash, <code>openssl</code>, <code>curl</code>, and GNU <code>md5sum</code>.</p>
 <div class="hero-cta">
-<a href="https://github.com/GeoLang/viewtopia/releases/latest" class="btn-primary">Download the Release Bundle</a>
+<a href="https://github.com/GeoLang/viewtopia/releases" class="btn-primary">View preview releases</a>
 </div>
 <p style="margin-top:20px;font-family:monospace;color:var(--muted);font-size:.9rem">
 <span style="color:var(--accent);"># Unpack the geolang-platform bundle and follow its README.</span>

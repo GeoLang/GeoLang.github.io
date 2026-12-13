@@ -120,30 +120,30 @@ ptolemy import --branch &lt;branch-id&gt; export.gpkg --author admin -m "Import 
 
 <h2 id="from-arcgis">Migrating from ArcGIS Enterprise / Online</h2>
 
-<p>ArcGIS is a proprietary platform. GeoLang replaces it with an open-source stack:</p>
+<p>Use Verne to assess and copy supported datasets from ArcGIS Enterprise or ArcGIS Online into GeoLang. The fidelity report identifies what to verify before using the copied data.</p>
 
 <div class="card">
 <table>
-<tr><th>ArcGIS Concept</th><th>GeoLang Equivalent</th></tr>
-<tr><td>Feature Service</td><td>Ptolemy (versioned features + REST API, and an ArcGIS FeatureServer facade at <code>/arcgis/rest/services</code> that Esri clients read and write unchanged)</td></tr>
+<tr><th>ArcGIS workflow</th><th>Related GeoLang component</th></tr>
+<tr><td>Feature Service</td><td>Ptolemy serves a single layer per dataset under <code>/arcgis/rest/services</code>. Its supported operations cover queries, edits on compatible layers and attachment requests. See the <a href="https://github.com/GeoLang/ptolemy/blob/master/docs/reference.md#arcgis-featureserver">FeatureServer reference</a> for limits.</td></tr>
 <tr><td>Map Service / Tiles</td><td>TileTopia (3D Tiles, terrain, PMTiles vector tiles)</td></tr>
 <tr><td>Geocoder</td><td>Geokode</td></tr>
 <tr><td>Network Analysis</td><td>Itinera (routing + isochrones)</td></tr>
 <tr><td>ArcGIS Online Portal</td><td>ViewTopia (web viewer + AI agent)</td></tr>
 <tr><td>Geoprocessing</td><td>Geodukt (ETL pipelines)</td></tr>
 <tr><td>Scene Viewer (3D)</td><td>ViewTopia CesiumJS globe</td></tr>
-<tr><td>Field Maps</td><td>Collecta (field data collection)</td></tr>
-<tr><td>Navigator</td><td>TerraVista (mobile SDK)</td></tr>
+<tr><td>Field collection</td><td>Collecta provides an OpenRosa server for forms and submissions from ODK Collect.</td></tr>
+<tr><td>Mobile mapping</td><td>TerraVista is an Android SDK with map rendering, tile caching and navigation along a supplied route.</td></tr>
 <tr><td>Migration tooling</td><td>Verne (inventory, fidelity report, extract and load)</td></tr>
 </table>
 </div>
 
 <h3>Export from ArcGIS with Verne</h3>
-<p>Verne reads KML, KMZ, Esri file geodatabases and hosted ArcGIS feature
-services, and before moving anything it reports item by item whether
-GeoLang holds it faithfully, approximates it, or has no home for it. The source is
-never written to. File geodatabases need the <code>gdb</code> feature and GDAL 3.8
-or later. The KML and feature service paths are pure Rust.</p>
+<p>Verne inspects KML/KMZ, Esri file geodatabases and ArcGIS feature and map
+services through read-only access. It extracts supported records and attachments
+from geodatabases and services. KML/KMZ support covers inspection. The current
+source reads file geodatabases through Geoplumb's Rust reader. Building that
+dependency uses CMake for libjpeg-turbo. See <a href="https://github.com/GeoLang/verne/blob/master/docs/reference.md#scope">Verne's supported sources</a>.</p>
 <pre><code># what is in it, and what would survive the move
 verne inspect wells.gdb
 verne inspect https://host/arcgis/rest/services/Wells/FeatureServer
@@ -160,6 +160,7 @@ export VERNE_PTOLEMY_TOKEN=&lt;a bearer token that may write&gt;
 verne load ./wells-extract --ptolemy http://localhost:3000</code></pre>
 <p>A private feature service reads <code>VERNE_ARCGIS_TOKEN</code>, or mints its own
 from <code>VERNE_ARCGIS_CLIENT_ID</code> and <code>VERNE_ARCGIS_CLIENT_SECRET</code>.</p>
+<p>To use supported ArcGIS symbology in ViewTopia, add the loaded dataset through the Vector Tiles panel. Ptolemy translates the stored style to MapLibre layers and lists losses in its style response.</p>
 
 <h3>Or export with GDAL</h3>
 <pre><code># From an ArcGIS Feature Service:
@@ -180,7 +181,7 @@ ptolemy import --branch &lt;id&gt; parcels.geojson --author admin</code></pre>
 
 <h2 id="from-mapbox">Migrating from Mapbox</h2>
 
-<p>Mapbox is a SaaS mapping platform with per-request pricing. GeoLang gives you the same capabilities self-hosted:</p>
+<p>Match the Mapbox services and style features your project uses with the supported GeoLang components below.</p>
 
 <div class="card">
 <table>
@@ -195,11 +196,11 @@ ptolemy import --branch &lt;id&gt; parcels.geojson --author admin</code></pre>
 </div>
 
 <h3>Style migration</h3>
-<p>Mapbox GL styles are JSON objects. ViewTopia uses MapLibre GL, whose style spec forked from Mapbox's, so a style written for Mapbox GL JS v1 loads unchanged. The two have diverged since, so a style built on later Mapbox features needs checking.</p>
+<p>ViewTopia loads MapLibre style JSON. Check the exported style against the <a href="https://maplibre.org/maplibre-style-spec/">MapLibre style specification</a> and replace provider-specific tiles, sprites and glyphs with URLs your deployment can access.</p>
 <ol>
 <li>Export your style JSON from Mapbox Studio</li>
 <li>Replace <code>mapbox://</code> tile URLs with your TileTopia URLs</li>
-<li>Remove the Mapbox access token requirement</li>
+<li>Configure access for the providers that serve your replacement URLs.</li>
 </ol>
 
 <h2 id="from-qgis">Using QGIS with GeoLang</h2>

@@ -136,7 +136,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 <ul>
 <li><strong>Independent repositories</strong>: Each component keeps its own releases, CI, tests, and dependency policy</li>
 <li><strong>Edition 2024</strong>: Every crate written here uses Rust edition 2024</li>
-<li><strong>Licensing.</strong> Every GeoLang project uses AGPL-3.0-or-later. The core crate of <a href="https://github.com/GeoLang/projicio#license">Projicio</a> declares <code>AGPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause AND MIT</code> for the third-party code it includes.</li>
+<li><strong>Licensing.</strong> Most GeoLang components use AGPL-3.0-or-later. See the component repositories for licenses and third-party notices, including <a href="https://github.com/GeoLang/projicio#license">Projicio</a>'s core crate and the <a href="https://github.com/GeoLang/copc-rust#license">COPC fork</a>.</li>
 <li><strong>Contained unsafe Rust</strong>: Unsafe code is limited to native library, plugin, GPU, and mobile FFI boundaries</li>
 <li><strong>Error propagation</strong>: <code>thiserror</code> for library errors, <code>anyhow</code> for CLI</li>
 </ul>
@@ -169,7 +169,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 <tr><td><a href="https://github.com/GeoLang/interiora">interiora</a></td><td>Indoor venue maps, wayfinding, and fingerprint positioning</td><td><span class="badge badge-purple">Server</span></td><td><a href="https://geolang.github.io/interiora/">API</a></td></tr>
 <tr><td><a href="https://github.com/GeoLang/sibyl">sibyl</a></td><td>LLM agent loop: OpenAI-compatible chat completions, sqlite sessions, HTTP tool dispatch</td><td><span class="badge badge-purple">Server</span></td><td>n/a</td></tr>
 <tr><td><a href="https://github.com/GeoLang/geolang">geolang</a></td><td>Python tool service and viewer protocol for the agent. <code>GET /tools</code> lists the tools available on the installation.</td><td><span class="badge badge-purple">Server</span></td><td><a href="https://github.com/GeoLang/geolang/blob/master/docs/api_reference.md">API</a></td></tr>
-<tr><td><a href="https://github.com/GeoLang/verne">verne</a></td><td>Read-only inventory and extraction of foreign GIS sources (KML/KMZ, Esri File Geodatabase, hosted ArcGIS) with a fidelity report</td><td><span class="badge badge-yellow">CLI</span></td><td><a href="https://geolang.github.io/verne/">Page</a></td></tr>
+<tr><td><a href="https://github.com/GeoLang/verne">verne</a></td><td>KML/KMZ inventory, and read-only extraction of supported data from file geodatabases and ArcGIS feature and map services. Includes a fidelity report and a Ptolemy loader.</td><td><span class="badge badge-yellow">CLI</span></td><td><a href="https://geolang.github.io/verne/">Page</a></td></tr>
 </tbody>
 </table>
 
@@ -326,8 +326,9 @@ cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
 </ol>
 
 <h3>Docker</h3>
-<pre><code># The whole platform from published images: download geolang-platform-&lt;tag&gt;.tar.gz
-# from the latest viewtopia release and follow the README inside it
+<pre><code># Self-hosted preview: download geolang-platform-&lt;tag&gt;.tar.gz
+# from ViewTopia Releases and follow the README inside the archive.
+# Its Compose files specify the versions and services in that release.
 
 # Build any server component
 docker build -t geolang/ptolemy:latest -f Dockerfile .
