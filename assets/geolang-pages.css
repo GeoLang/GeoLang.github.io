@@ -194,6 +194,7 @@ main > section:not(.hero) {
 .project-info span { color: var(--muted); }
 .build-status { display: flex; justify-content: end; align-items: center; min-block-size: 1.5rem; }
 .build-status img { display: block; max-inline-size: 100%; block-size: auto; max-block-size: 1.25rem; }
+.build-status-unavailable { color: var(--muted); font-size: .75rem; text-align: end; }
 
 .card, .feature-card, .eco-card {
     min-inline-size: 0;
