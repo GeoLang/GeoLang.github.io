@@ -1,62 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Migration Guide - GeoLang</title>
 <meta name="description" content="Migrate from GeoServer, ArcGIS, Mapbox, or other GIS platforms to GeoLang.">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0e14;--card:#131820;--border:#1e2a3a;--text:#b8c4d0;--heading:#eaf0f6;--accent:#7c5cf5;--accent2:#00c896;--muted:#6b7a8d;--white:#fff;--code-bg:#0d1117}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.7}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.container{max-width:900px;margin:0 auto;padding:0 24px}
-nav{padding:20px 0;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:100}
-nav .container{display:flex;align-items:center;justify-content:space-between}
-nav .logo{font-size:1.3rem;font-weight:700;color:var(--heading)}
-nav .links a{margin-left:24px;color:var(--muted);font-size:.95rem}
-h1{font-size:2.5rem;color:var(--heading);margin:60px 0 20px;font-weight:700}
-h2{font-size:1.8rem;color:var(--heading);margin:48px 0 16px;padding-top:24px;border-top:1px solid var(--border)}
-h3{font-size:1.3rem;color:var(--heading);margin:32px 0 12px}
-p,li{margin-bottom:12px}
-ul,ol{padding-left:24px}
-code{background:var(--code-bg);padding:2px 6px;border-radius:4px;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.9em}
-pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:20px;overflow-x:auto;margin:16px 0}
-pre code{background:none;padding:0}
-table{width:100%;border-collapse:collapse;margin:16px 0}
-th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
-th{color:var(--heading);font-weight:600;background:var(--card)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin:16px 0}
-.step{counter-increment:step;position:relative;padding-left:48px;margin:24px 0}
-.step::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;background:var(--accent);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
-.steps{counter-reset:step}
-footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-align:center;color:var(--muted);font-size:.9rem}
-</style>
+<link rel="stylesheet" href="/assets/geolang-pages.css">
 </head>
 <body>
-<nav>
-<div class="container">
-<a href="/" class="logo">GeoLang</a>
-<div class="links">
-<a href="/">Home</a>
-<a href="/docs/">Docs</a>
-<a href="/docs/migration.html">Migration</a>
-</div>
-</div>
-</nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+        <a class="site-brand" href="/">GeoLang</a>
+        <div class="nav-links">
+            <a href="/#projects">Projects</a>
+            <a href="/docs/">Developer docs</a>
+            <a aria-current="page" href="/docs/migration.html">Migration</a>
+            <a class="nav-source" href="https://github.com/GeoLang">GitHub</a>
+        </div>
+    </nav>
+</header>
 
-<div class="container">
+<main id="main">
+<div class="container article">
 <h1>Migration Guide</h1>
 <p>Step-by-step instructions for migrating from existing GIS platforms to GeoLang.</p>
-
 <h2 id="from-geoserver">Migrating from GeoServer</h2>
-
 <p>GeoServer is a Java-based OGC server. GeoLang replaces it with <strong>Fenestra</strong> (OGC gateway) + <strong>Ptolemy</strong> (feature store).</p>
-
 <div class="card">
 <h3>What maps to what</h3>
-<table>
+<div aria-label="What maps to what" class="table-scroll" role="region" tabindex="0"><table>
 <tr><th>GeoServer Concept</th><th>GeoLang Equivalent</th></tr>
 <tr><td>Workspace</td><td>Ptolemy project (datasets grouped under member roles)</td></tr>
 <tr><td>Layer / FeatureType</td><td>Ptolemy dataset, served by Fenestra as one layer, versioned in branches</td></tr>
@@ -64,15 +37,14 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 <tr><td>SLD Styles</td><td>No stored styles. Fenestra renders a GetMap with the SLD passed in <code>SLD_BODY</code> or <code>SLD</code></td></tr>
 <tr><td>WMS/WFS endpoints</td><td>Fenestra: WMS, WFS, WMTS, WCS, OGC API Features and Tiles</td></tr>
 <tr><td>GeoWebCache tiles</td><td>TileTopia (3D Tiles, terrain, PMTiles vector tiles)</td></tr>
-</table>
+</table></div>
 </div>
-
 <h3>Step-by-step migration</h3>
 <div class="steps">
 <div class="step">
 <h4>Export your data from GeoServer</h4>
 <pre><code># Option A: Export as GeoJSON via WFS
-curl "http://geoserver:8080/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=workspace:layer&outputFormat=application/json" > layer.geojson
+curl "http://geoserver:8080/wfs?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=workspace:layer&amp;outputFormat=application/json" &gt; layer.geojson
 
 # Option B: Export directly from PostGIS
 ogr2ogr -f GeoJSON layer.geojson PG:"host=localhost dbname=geo" "schema.table"
@@ -80,7 +52,6 @@ ogr2ogr -f GeoJSON layer.geojson PG:"host=localhost dbname=geo" "schema.table"
 # Option C: Export as GeoPackage (preserves schema better)
 ogr2ogr -f GPKG export.gpkg PG:"host=localhost dbname=geo" "schema.table"</code></pre>
 </div>
-
 <div class="step">
 <h4>Start the GeoLang platform</h4>
 <pre><code># Clone the repos side by side, then bring the stack up from viewtopia.
@@ -89,7 +60,6 @@ ogr2ogr -f GPKG export.gpkg PG:"host=localhost dbname=geo" "schema.table"</code>
 cd viewtopia
 ./scripts/platform-up.sh</code></pre>
 </div>
-
 <div class="step">
 <h4>Create a dataset and branch in Ptolemy</h4>
 <pre><code># Create dataset
@@ -99,7 +69,6 @@ ptolemy dataset create "buildings" --srid 4326 --geometry-type polygon --created
 # Create a branch
 ptolemy branch create --dataset &lt;dataset-id&gt; "main" --created-by admin</code></pre>
 </div>
-
 <div class="step">
 <h4>Import your data</h4>
 <pre><code># Import GeoJSON
@@ -111,19 +80,17 @@ ptolemy import --branch &lt;branch-id&gt; layer.shp --author admin -m "Import sh
 # Import GeoPackage
 ptolemy import --branch &lt;branch-id&gt; export.gpkg --author admin -m "Import from GeoPackage"</code></pre>
 </div>
-
 <div class="step">
 <h4>Serve the data over OGC</h4>
-<p>There is nothing to configure. Fenestra derives its layers from Ptolemy: a layer name is a Ptolemy dataset name, and the features come from that dataset's <code>main</code> branch, or its first branch when it has no <code>main</code>. It serves WMS 1.3.0, WFS 2.0.0, WMTS 1.0.0, WCS 2.0.1 and OGC API Features and Tiles, which QGIS, ArcGIS Pro and GDAL read unchanged. Set <code>FENESTRA_PUBLIC_URL</code> to the externally reachable base URL, path prefix included, or the capabilities documents will advertise the container's own bind address.</p>
+<p>Fenestra names each layer after its Ptolemy dataset and serves its <code>main</code> branch, falling back to the first branch when needed.</p>
+<p>QGIS, ArcGIS Pro, and GDAL can read its WMS 1.3.0, WFS 2.0.0, WMTS 1.0.0, WCS 2.0.1, and OGC API Features and Tiles endpoints.</p>
+<p>Set <code>FENESTRA_PUBLIC_URL</code> to the externally reachable base URL, including the path prefix. The capabilities documents default to the container's bind address when this setting is absent.</p>
 </div>
 </div>
-
 <h2 id="from-arcgis">Migrating from ArcGIS Enterprise / Online</h2>
-
 <p>Use Verne to assess and copy supported datasets from ArcGIS Enterprise or ArcGIS Online into GeoLang. The fidelity report identifies what to verify before using the copied data.</p>
-
 <div class="card">
-<table>
+<div aria-label="Migrating from ArcGIS Enterprise / Online" class="table-scroll" role="region" tabindex="0"><table>
 <tr><th>ArcGIS workflow</th><th>Related GeoLang component</th></tr>
 <tr><td>Feature Service</td><td>Ptolemy serves a single layer per dataset under <code>/arcgis/rest/services</code>. Its supported operations cover queries, edits on compatible layers and attachment requests. See the <a href="https://github.com/GeoLang/ptolemy/blob/master/docs/reference.md#arcgis-featureserver">FeatureServer reference</a> for limits.</td></tr>
 <tr><td>Map Service / Tiles</td><td>TileTopia (3D Tiles, terrain, PMTiles vector tiles)</td></tr>
@@ -135,9 +102,8 @@ ptolemy import --branch &lt;branch-id&gt; export.gpkg --author admin -m "Import 
 <tr><td>Field collection</td><td>Collecta provides an OpenRosa server for forms and submissions from ODK Collect.</td></tr>
 <tr><td>Mobile mapping</td><td>TerraVista is an Android SDK with map rendering, tile caching and navigation along a supplied route.</td></tr>
 <tr><td>Migration tooling</td><td>Verne (inventory, fidelity report, extract and load)</td></tr>
-</table>
+</table></div>
 </div>
-
 <h3>Export from ArcGIS with Verne</h3>
 <p>Verne inspects KML/KMZ, Esri file geodatabases and ArcGIS feature and map
 services through read-only access. It extracts supported records and attachments
@@ -161,30 +127,25 @@ verne load ./wells-extract --ptolemy http://localhost:3000</code></pre>
 <p>A private feature service reads <code>VERNE_ARCGIS_TOKEN</code>, or mints its own
 from <code>VERNE_ARCGIS_CLIENT_ID</code> and <code>VERNE_ARCGIS_CLIENT_SECRET</code>.</p>
 <p>To use supported ArcGIS symbology in ViewTopia, add the loaded dataset through the Vector Tiles panel. Ptolemy translates the stored style to MapLibre layers and lists losses in its style response.</p>
-
 <h3>Or export with GDAL</h3>
 <pre><code># From an ArcGIS Feature Service:
 ogr2ogr -f GeoJSON buildings.geojson \
-  "https://services.arcgis.com/ORG_ID/arcgis/rest/services/Buildings/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson"
+  "https://services.arcgis.com/ORG_ID/arcgis/rest/services/Buildings/FeatureServer/0/query?where=1%3D1&amp;outFields=*&amp;f=geojson"
 
 # From a File Geodatabase:
 ogr2ogr -f GeoJSON parcels.geojson input.gdb parcels
 
 # Or as GeoPackage:
 ogr2ogr -f GPKG export.gpkg input.gdb</code></pre>
-
 <h3>Import into GeoLang</h3>
 <pre><code># Same as above: create a dataset and a branch, then import
 ptolemy dataset create "parcels" --srid 4326 --geometry-type polygon --created-by admin
 ptolemy branch create --dataset &lt;id&gt; "main" --created-by admin
 ptolemy import --branch &lt;id&gt; parcels.geojson --author admin</code></pre>
-
 <h2 id="from-mapbox">Migrating from Mapbox</h2>
-
 <p>Match the Mapbox services and style features your project uses with the supported GeoLang components below.</p>
-
 <div class="card">
-<table>
+<div aria-label="Migrating from Mapbox" class="table-scroll" role="region" tabindex="0"><table>
 <tr><th>Mapbox Concept</th><th>GeoLang Equivalent</th></tr>
 <tr><td>Mapbox GL JS</td><td>ViewTopia (MapLibre GL + CesiumJS)</td></tr>
 <tr><td>Mapbox Tiling Service</td><td>TileTopia</td></tr>
@@ -192,9 +153,8 @@ ptolemy import --branch &lt;id&gt; parcels.geojson --author admin</code></pre>
 <tr><td>Mapbox Directions</td><td>Itinera</td></tr>
 <tr><td>Mapbox Studio Styles</td><td>No style editor. ViewTopia loads MapLibre style JSON, and Ptolemy serves a stored Esri style as Mapbox GL layers</td></tr>
 <tr><td>Mapbox Datasets</td><td>Ptolemy Datasets + Branches</td></tr>
-</table>
+</table></div>
 </div>
-
 <h3>Style migration</h3>
 <p>ViewTopia loads MapLibre style JSON. Check the exported style against the <a href="https://maplibre.org/maplibre-style-spec/">MapLibre style specification</a> and replace provider-specific tiles, sprites and glyphs with URLs your deployment can access.</p>
 <ol>
@@ -202,20 +162,15 @@ ptolemy import --branch &lt;id&gt; parcels.geojson --author admin</code></pre>
 <li>Replace <code>mapbox://</code> tile URLs with your TileTopia URLs</li>
 <li>Configure access for the providers that serve your replacement URLs.</li>
 </ol>
-
 <h2 id="from-qgis">Using QGIS with GeoLang</h2>
-
 <p>QGIS connects directly to GeoLang services:</p>
-
 <ul>
 <li><strong>WMS/WFS</strong>: Add Fenestra as an OGC connection → <code>http://localhost:3003/wms</code></li>
 <li><strong>PostGIS</strong>: Connect directly to the Ptolemy database → <code>localhost:5432</code></li>
 <li><strong>Vector Tiles</strong>: Add a TileTopia PMTiles source as a Vector Tile connection → <code>http://localhost:3100/martin/{source}/{z}/{x}/{y}</code>, with its TileJSON at <code>http://localhost:3100/martin/{source}</code></li>
 <li><strong>Geocoding</strong>: Use the QGIS geocoding plugin with Geokode → <code>http://localhost:3001/forward?q=...</code>, with <code>/reverse</code> and <code>/autocomplete</code> beside it</li>
 </ul>
-
-<h2 id="api-access">API Access & Authentication</h2>
-
+<h2 id="api-access">API Access &amp; Authentication</h2>
 <h3>Generate an API key</h3>
 <pre><code># Create a key for programmatic access
 ptolemy api-key create "ci-pipeline" --role editor --expires-days 90
@@ -223,7 +178,6 @@ ptolemy api-key create "ci-pipeline" --role editor --expires-days 90
 
 # Use it in API requests:
 curl -H "Authorization: Bearer ptk_019..." http://localhost:3000/api/v1/datasets</code></pre>
-
 <h3>JWT Authentication</h3>
 <pre><code># One HS256 secret signs {sub, exp, role} tokens for every service, so a
 # user is one subject across the platform. Ptolemy reads it as:
@@ -232,9 +186,7 @@ export PLATFORM_JWT_SECRET="32+ bytes, required to serve"
 # The platform compose passes the same value as PLATFORM_JWT_SECRET to
 # every other service. Tokens come from an OIDC callback
 # (PTOLEMY_OIDC_ISSUER_URL and friends) or are minted directly.</code></pre>
-
-<h2 id="webhooks">Webhooks & Event Streaming</h2>
-
+<h2 id="webhooks">Webhooks &amp; Event Streaming</h2>
 <pre><code># Register a webhook for commit notifications:
 # Instance admin only: a subscription sends dataset content to a URL.
 curl -X POST http://localhost:3000/api/v1/datasets/&lt;id&gt;/webhooks \
@@ -244,9 +196,7 @@ curl -X POST http://localhost:3000/api/v1/datasets/&lt;id&gt;/webhooks \
 
 # Webhook payloads include HMAC signature in X-Ptolemy-Signature header
 # A failed attempt is retried with a doubling backoff, five attempts in all</code></pre>
-
-<h2 id="backup">Backup & Restore</h2>
-
+<h2 id="backup">Backup &amp; Restore</h2>
 <pre><code># Backup in custom format, restorable with ptolemy restore
 ptolemy backup --custom dump.backup
 
@@ -255,13 +205,18 @@ ptolemy backup dump.sql
 
 # Restore
 ptolemy restore dump.backup --clean</code></pre>
-
 </div>
+</main>
 
-<footer>
-<div class="container">
-<p>© 2026 Grok Image Compression Inc. · <a href="https://github.com/GeoLang">GitHub</a> · AGPL-3.0</p>
-</div>
+<footer class="site-footer">
+    <div class="footer-inner container">
+        <div>
+<p>© 2026 Grok Image Compression Inc. · <a href="/">GitHub</a> · AGPL-3.0</p>
+        </div>
+        <div class="footer-links">
+            <a href="/#projects">All projects</a>
+        </div>
+    </div>
 </footer>
 </body>
 </html>

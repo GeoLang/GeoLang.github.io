@@ -7,11 +7,18 @@ platform.
 - [Developer documentation](https://geolang.github.io/docs/)
 - [Source repositories](https://github.com/GeoLang)
 
-The site is static HTML. Open `index.html` for the project page or
-`docs/index.html` for the developer guide. The landing page links to the
+The site is static HTML. Run `python3 -m http.server 8000` from this repository
+and open `http://localhost:8000/` to preview the home page and developer guide.
+
+The organization site serves the shared stylesheet at `/assets/geolang-pages.css`.
+Project sites on `geolang.github.io` use that same path. Publish the organization
+site before the project page updates. To preview the full site locally, copy
+each project repository's `docs/` output to a directory named after the project
+under the preview root, alongside `assets/` and `docs/`.
+
+The home page links to the
 [self-hosted preview releases](https://github.com/GeoLang/viewtopia/releases).
-For an installed version, use the README and Compose files shipped in its
-release archive.
+Each release archive ships its own setup README and Compose files.
 
 ## License
 

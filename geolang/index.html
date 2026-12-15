@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoLang tool API | GeoLang</title>
+<meta name="description" content="GeoLang is the FastAPI tool service for the platform agent. It lists and executes geospatial tools and streams chat events to ViewTopia over AG-UI. Sibyl handles model calls and session history.">
+<link rel="stylesheet" href="/assets/geolang-pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+        <a class="site-brand" href="./">GeoLang tool API</a>
+        <div class="nav-links">
+            <a href="/#projects">All projects</a>
+            <a href="#quickstart">Quick start</a>
+            <a href="https://github.com/GeoLang/geolang/blob/master/docs/api_reference.md">API reference</a>
+            <a class="nav-source" href="https://github.com/GeoLang/geolang">GitHub</a>
+        </div>
+    </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+    <div class="hero-content container">
+        <h1><span>GeoLang tool API</span></h1>
+        <p class="hero-sub">GeoLang is the FastAPI tool service for the platform agent. It lists and executes geospatial tools and streams chat events to ViewTopia over AG-UI. Sibyl handles model calls and session history.</p>
+        <div class="hero-actions">
+            <a class="btn btn-accent" href="#quickstart">Quick start</a>
+            <a class="btn" href="https://github.com/GeoLang/geolang/blob/master/docs/api_reference.md">API reference</a>
+        </div>
+    </div>
+</section>
+
+<section>
+<div class="container">
+<h2 id="quickstart">Local development</h2>
+<p>Clone <a href="https://github.com/GeoLang/sibyl">Sibyl</a> beside the GeoLang checkout, then start the standalone stack from the GeoLang repository.</p>
+<pre><code>docker compose up -d --build</code></pre>
+<p>GeoLang listens on port 8080. Inspect the tool catalog before configuring a model.</p>
+<pre><code>curl -fsS http://localhost:8080/tools</code></pre>
+<p>See the <a href="https://github.com/GeoLang/geolang/blob/master/docs/reference.md#configure">configuration reference</a> for model setup and the <a href="https://github.com/GeoLang/geolang/blob/master/docs/viewer_integration.md">viewer protocol</a> for map actions and streaming events.</p>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner container">
+        <div>
+<p>&copy; 2026 Grok Image Compression Inc.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/#projects">All projects</a>
+            <a href="https://github.com/GeoLang/geolang/blob/master/LICENSE">License</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

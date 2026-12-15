@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geoplumb | GeoLang</title>
+<meta name="description" content="Windowed raster, vector, and point cloud processing, including satellite imagery workflows.">
+<link rel="stylesheet" href="/assets/geolang-pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+        <a class="site-brand" href="./">Geoplumb</a>
+        <div class="nav-links">
+            <a href="/#projects">All projects</a>
+            <a href="#quickstart">Quick start</a>
+            <a href="#satellite-imagery">Satellite imagery</a>
+            <a class="nav-source" href="https://github.com/GeoLang/geoplumb">GitHub</a>
+        </div>
+    </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+    <div class="hero-content container">
+        <h1><span>Geoplumb</span></h1>
+        <p class="hero-sub">Windowed raster, vector, and point cloud processing.</p>
+        <div class="hero-actions">
+            <a class="btn btn-accent" href="#quickstart">Quick start</a>
+            <a class="btn" href="https://github.com/GeoLang/geoplumb/blob/master/docs/reference.md">Reference</a>
+        </div>
+    </div>
+</section>
+
+<section id="satellite-imagery">
+<div class="container">
+<h2>Satellite imagery processing</h2>
+<ul>
+<li>Orthorectify imagery using rational polynomial coefficients (RPCs) and an elevation model.</li>
+<li>Convert to top-of-atmosphere reflectance, pansharpen, and extract Haralick texture or principal components.</li>
+<li>Classify with k-means or a trained random forest. Check accuracy against validation points or polygons.</li>
+</ul>
+<p><a href="https://github.com/GeoLang/geoplumb/blob/master/docs/reference.md#elements">Imagery processing reference</a></p>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2 id="quickstart">Run the example tile server</h2>
+<p>From a Geoplumb checkout, start the example server to generate XYZ tiles from a synthetic elevation model.</p>
+<pre><code>cargo run --release -p geoplumb --example tile_server</code></pre>
+<p>From another terminal, save one of the example hillshade tiles.</p>
+<pre><code>curl -fsS http://127.0.0.1:8477/10/532/360.png -o hillshade.png</code></pre>
+<p>The <a href="https://github.com/GeoLang/geoplumb/blob/master/docs/reference.md#elements">element reference</a> describes available sources and transforms. The <a href="https://github.com/GeoLang/geoplumb/blob/master/docs/reference.md#serving">serving guide</a> covers pipeline manifests and the server API.</p>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner container">
+        <div>
+<p>&copy; 2026 Grok Image Compression Inc.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/#projects">All projects</a>
+            <a href="https://github.com/GeoLang/geoplumb/blob/master/LICENSE">License</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

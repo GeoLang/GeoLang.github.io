@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sibyl | GeoLang</title>
+<meta name="description" content="Sibyl runs the platform’s agent loop. It calls OpenAI-compatible models, dispatches tools over HTTP, stores sessions in SQLite, and streams events as NDJSON.">
+<link rel="stylesheet" href="/assets/geolang-pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+        <a class="site-brand" href="./">Sibyl</a>
+        <div class="nav-links">
+            <a href="/#projects">All projects</a>
+            <a href="#quickstart">Quick start</a>
+            <a href="https://github.com/GeoLang/sibyl/blob/master/docs/reference.md#api">HTTP API</a>
+            <a class="nav-source" href="https://github.com/GeoLang/sibyl">GitHub</a>
+        </div>
+    </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+    <div class="hero-content container">
+        <h1><span>Sibyl</span></h1>
+        <p class="hero-sub">Sibyl runs the platform’s agent loop. It calls OpenAI-compatible models, dispatches tools over HTTP, stores sessions in SQLite, and streams events as NDJSON.</p>
+        <div class="hero-actions">
+            <a class="btn btn-accent" href="#quickstart">Quick start</a>
+            <a class="btn" href="https://github.com/GeoLang/sibyl/blob/master/docs/reference.md#api">HTTP API</a>
+        </div>
+    </div>
+</section>
+
+<section>
+<div class="container">
+<h2 id="quickstart">Run Sibyl</h2>
+<p>The standalone <a href="/geolang/">GeoLang tool API</a> Compose stack starts Sibyl alongside the service that provides its tool catalog. For a separate Sibyl process, follow the <a href="https://github.com/GeoLang/sibyl/blob/master/docs/reference.md#run">runtime configuration</a> and configure a <a href="https://github.com/GeoLang/sibyl/blob/master/docs/reference.md#model-profiles">model profile</a>.</p>
+<p>From a Sibyl checkout, start the configured service.</p>
+<pre><code>cargo run</code></pre>
+<p>Check the model profiles the local process can use.</p>
+<pre><code>curl -fsS http://127.0.0.1:8090/models</code></pre>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner container">
+        <div>
+<p>&copy; 2026 Grok Image Compression Inc.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/#projects">All projects</a>
+            <a href="https://github.com/GeoLang/sibyl/blob/master/LICENSE">License</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,236 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GeoLang: Natural Language GIS Platform</title>
-<meta name="description" content="Enterprise geospatial platform powered by natural language. Ask questions, get maps. No GIS training required.">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0e14;--card:#131820;--border:#1e2a3a;--text:#b8c4d0;--heading:#eaf0f6;--accent:#7c5cf5;--accent2:#00c896;--muted:#6b7a8d;--white:#fff}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.7}
-a{color:var(--accent);text-decoration:none}
-.container{max-width:1140px;margin:0 auto;padding:0 24px}
-.hero{padding:100px 0 80px;text-align:center;background:linear-gradient(180deg,#120a2e 0%,var(--bg) 100%);position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(124,92,245,.08) 0%,transparent 70%);pointer-events:none}
-.hero h1{font-size:4rem;font-weight:800;background:linear-gradient(135deg,#7c5cf5,#00c896);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:20px;letter-spacing:-1px}
-.hero .tagline{font-size:1.5rem;color:var(--muted);max-width:700px;margin:0 auto 16px}
-.hero .sub{font-size:1.1rem;color:var(--text);max-width:600px;margin:0 auto 40px}
-.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.hero-cta a{padding:14px 36px;border-radius:8px;font-weight:600;font-size:1.05rem;transition:all .2s}
-.btn-primary{background:var(--accent);color:var(--white)}
-.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
-.btn-secondary{border:1px solid var(--border);color:var(--heading);background:transparent}
-.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
-.demo{padding:80px 0;text-align:center}
-.demo h2{font-size:2rem;color:var(--heading);margin-bottom:12px}
-.demo p{color:var(--muted);margin-bottom:40px;font-size:1.1rem}
-.demo-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px;max-width:800px;margin:0 auto;text-align:left}
-.demo-prompt{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:16px 20px;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.95rem;color:var(--accent2);margin-bottom:24px}
-.demo-response{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.demo-map{background:linear-gradient(135deg,#1a2332,#0d1a2a);border-radius:8px;height:200px;display:flex;align-items:center;justify-content:center;color:var(--muted);border:1px solid var(--border)}
-.demo-table{background:#0d1117;border-radius:8px;padding:16px;font-size:.85rem;border:1px solid var(--border)}
-.demo-table table{width:100%;border-collapse:collapse}
-.demo-table th{text-align:left;color:var(--accent);padding:6px 8px;border-bottom:1px solid var(--border);font-weight:600}
-.demo-table td{padding:6px 8px;color:var(--text);border-bottom:1px solid #1a2030}
-.compare{padding:80px 0}
-.compare h2{font-size:2rem;color:var(--heading);text-align:center;margin-bottom:40px}
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:900px;margin:0 auto}
-.compare-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px}
-.compare-card h3{font-size:1.3rem;margin-bottom:16px}
-.compare-card.old h3{color:#f85149}
-.compare-card.new h3{color:var(--accent2)}
-.compare-card ul{list-style:none;padding:0}
-.compare-card li{padding:8px 0;border-bottom:1px solid #1a2030;font-size:.95rem}
-.compare-card.old li::before{content:'✗ ';color:#f85149}
-.compare-card.new li::before{content:'✓ ';color:var(--accent2)}
-.features{padding:80px 0}
-.features h2{font-size:2rem;color:var(--heading);text-align:center;margin-bottom:12px}
-.features .subtitle{text-align:center;color:var(--muted);margin-bottom:48px;font-size:1.1rem}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.feature-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px}
-.feature-card h3{font-size:1.1rem;color:var(--heading);margin-bottom:8px}
-.feature-card p{font-size:.9rem;color:var(--muted);line-height:1.6}
-.pricing{padding:80px 0}
-.pricing h2{font-size:2rem;color:var(--heading);text-align:center;margin-bottom:12px}
-.pricing .subtitle{text-align:center;color:var(--muted);margin-bottom:48px;font-size:1.1rem}
-.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.price-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px;text-align:center;position:relative}
-.price-card.featured{border-color:var(--accent);box-shadow:0 0 40px rgba(124,92,245,.15)}
-.price-card.featured::after{content:'Most Popular';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--white);padding:4px 16px;border-radius:20px;font-size:.75rem;font-weight:600}
-.price-card h3{font-size:1.2rem;color:var(--heading);margin-bottom:8px}
-.price-card .price{font-size:2.5rem;font-weight:700;color:var(--heading);margin-bottom:4px}
-.price-card .price span{font-size:1rem;font-weight:400;color:var(--muted)}
-.price-card .period{color:var(--muted);font-size:.85rem;margin-bottom:20px}
-.price-card ul{list-style:none;padding:0;text-align:left;margin-bottom:24px}
-.price-card li{padding:6px 0;font-size:.88rem;color:var(--text)}
-.price-card li::before{content:'✓ ';color:var(--accent2)}
-.price-card a{display:block;padding:12px;border-radius:8px;font-weight:600;font-size:.95rem;transition:all .2s}
-.price-card a.primary{background:var(--accent);color:var(--white)}
-.price-card a.outline{border:1px solid var(--border);color:var(--heading)}
-.price-card a:hover{opacity:.9;transform:translateY(-1px);text-decoration:none}
-.stack{padding:80px 0}
-.stack h2{font-size:2rem;color:var(--heading);text-align:center;margin-bottom:40px}
-.stack-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:960px;margin:0 auto}
-.stack-item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:12px;transition:border-color .2s,transform .2s;cursor:pointer;text-decoration:none;color:inherit}
-.stack-item:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
-.stack-item .name{font-weight:600;color:var(--heading);font-size:.9rem}
-.stack-item .desc{font-size:.78rem;color:var(--muted)}
-.cta{padding:80px 0;text-align:center;border-top:1px solid var(--border)}
-.cta h2{font-size:2rem;color:var(--heading);margin-bottom:12px}
-.cta p{color:var(--muted);margin-bottom:32px;font-size:1.1rem}
-footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.85rem}
-@media(max-width:768px){
-.hero h1{font-size:2.5rem}
-.feature-grid,.pricing-grid{grid-template-columns:1fr}
-.compare-grid{grid-template-columns:1fr}
-.demo-response{grid-template-columns:1fr}
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoLang | Open-source geospatial software</title>
+<meta name="description" content="Explore GeoLang capabilities for BIM coordination, satellite imagery processing, segmentation, and web GIS.">
+<link rel="stylesheet" href="/assets/geolang-pages.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+        <a class="site-brand" href="/" aria-current="page">GeoLang</a>
+        <div class="nav-links">
+            <a href="#capabilities">Capabilities</a>
+            <a href="#projects">Projects</a>
+            <a href="/docs/">Developer docs</a>
+            <a class="nav-source" href="https://github.com/GeoLang">GitHub</a>
+        </div>
+    </nav>
+</header>
 
-<section class="hero">
-<div class="container">
-<h1>GeoLang</h1>
-<p class="tagline">Enterprise GIS. Natural Language.</p>
-<p class="sub">Explore and share spatial data in the browser. Connect a model to ask questions and draw analysis results on the map.</p>
-<div class="hero-cta">
-<a href="#pricing" class="btn-primary">Get Started Free</a>
-<a href="/docs/" class="btn-secondary">Developer Docs</a>
-<a href="https://github.com/GeoLang" class="btn-secondary">View on GitHub</a>
-</div>
-</div>
-</section>
+<main id="main">
+    <section class="hero">
+        <div class="hero-content container">
+            <h1><span>GeoLang</span></h1>
+            <p class="hero-sub">Open-source tools for mapping, spatial analysis, and data services.</p>
+            <div class="hero-actions">
+                <a class="btn btn-accent" href="#capabilities">Explore capabilities</a>
+                <a class="btn" href="/docs/">Developer docs</a>
+                <a class="btn" href="https://github.com/GeoLang/viewtopia/releases">Self-hosted releases</a>
+            </div>
+        </div>
+    </section>
 
-<section class="demo">
-<div class="container">
-<h2>What a Prompt Looks Like</h2>
-<p>Illustrated example using synthetic parcel data. This analysis requires a configured model and parcel attributes for zoning and lot coverage.</p>
-<div class="demo-box">
-<div class="demo-prompt">Show me all parcels within 500m of the new transit stop that are zoned commercial and under 50% lot coverage</div>
-<div class="demo-response">
-<div class="demo-map">Interactive map with 12 matching parcels highlighted</div>
-<div class="demo-table">
-<table>
-<tr><th>APN</th><th>Zone</th><th>Coverage</th><th>Area</th></tr>
-<tr><td>123-456-001</td><td>C-2</td><td>32%</td><td>8,500 ft²</td></tr>
-<tr><td>123-456-042</td><td>C-1</td><td>41%</td><td>12,300 ft²</td></tr>
-<tr><td>123-457-018</td><td>C-2</td><td>28%</td><td>6,900 ft²</td></tr>
-<tr><td colspan="4" style="color:var(--muted);text-align:center">… 9 more results</td></tr>
-</table>
-</div>
-</div>
-</div>
-</div>
-</section>
+    <section id="capabilities" aria-labelledby="capabilities-title">
+        <div class="container">
+            <h2 id="capabilities-title">Capabilities</h2>
+            <ul class="capability-grid">
+                <li class="feature-card">
+                    <h3>BIM coordination</h3>
+                    <ul>
+                        <li>Place georeferenced IFC models on a map.</li>
+                        <li>Compare revisions and exchange BCF issues.</li>
+                        <li>Cut model sections and export DXF.</li>
+                    </ul>
+                    <p class="capability-link"><a href="/tiletopia/#bim">BIM in TileTopia</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>Satellite imagery processing</h3>
+                    <ul>
+                        <li>RPC orthorectification with elevation data.</li>
+                        <li>Reflectance calibration and pansharpening.</li>
+                        <li>Extract texture, classify pixels, and score accuracy.</li>
+                    </ul>
+                    <p class="capability-link"><a href="/geoplumb/#satellite-imagery">Satellite imagery in Geoplumb</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>Image segmentation</h3>
+                    <ul>
+                        <li>Extract building footprints as GeoJSON with Panoptes.</li>
+                        <li>Mean-shift segmentation in Geoplumb is in development.</li>
+                    </ul>
+                    <p class="capability-link"><a href="/panoptes/#segmentation">Segmentation in Panoptes</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>3D tiles and terrain</h3>
+                    <p>Serve point clouds, Gaussian splats, meshes, and elevation tiles.</p>
+                    <p class="capability-link"><a href="/tiletopia/#input-formats">TileTopia input formats</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>Live map collaboration</h3>
+                    <p>Share a map and edit its layers, annotations, and comments together.</p>
+                    <p class="capability-link"><a href="/agora/#overview">Live maps in Agora</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>Versioned geodata</h3>
+                    <p>Branch, compare, and merge PostGIS datasets.</p>
+                    <p class="capability-link"><a href="/ptolemy/#versioning">Versioning in Ptolemy</a></p>
+                </li>
+            </ul>
+        </div>
+    </section>
 
-<section class="compare">
-<div class="container">
-<h2>Ways to use GeoLang</h2>
-<div class="compare-grid">
-<div class="compare-card old">
-<h3>In the browser</h3>
-<ul>
-<li>Open local files and explore 2D and 3D maps</li>
-<li>Analyze layers with browser tools and spatial SQL</li>
-<li>Export maps and supported spatial formats</li>
-</ul>
-</div>
-<div class="compare-card new">
-<h3>With a self-hosted stack</h3>
-<ul>
-<li>Share and edit live maps with Agora</li>
-<li>Store and version datasets in PostGIS with Ptolemy</li>
-<li>Configure a local or cloud model for chat</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
+    <section id="projects" aria-labelledby="projects-title">
+        <div class="container">
+            <h2 id="projects-title">Projects</h2>
+            <div class="project-groups">
+                <div>
+                    <h3 class="eyebrow">Maps and applications</h3>
+                    <ul class="project-list">
+                        <li><a href="/viewtopia/">ViewTopia</a><span>Browser maps and analysis</span></li>
+                        <li><a href="/agora/">Agora</a><span>Shared maps</span></li>
+                        <li><a href="/collecta/">Collecta</a><span>Field forms and submissions</span></li>
+                        <li><a href="/interiora/">Interiora</a><span>Indoor mapping and wayfinding</span></li>
+                        <li><a href="/terravista/">TerraVista</a><span>Android map SDK</span></li>
+                        <li><a href="/jung/">Jung</a><span>Cartography and rendering</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="eyebrow">Data and services</h3>
+                    <ul class="project-list">
+                        <li><a href="/ptolemy/">Ptolemy</a><span>Versioned PostGIS</span></li>
+                        <li><a href="/tiletopia/">TileTopia</a><span>3D tiles, imagery, and terrain</span></li>
+                        <li><a href="/fenestra/">Fenestra</a><span>OGC services</span></li>
+                        <li><a href="/geodukt/">Geodukt</a><span>Geospatial ETL</span></li>
+                        <li><a href="/geogit/">GeoGit</a><span>Geodata versioning in Git</span></li>
+                        <li><a href="/verne/">Verne</a><span>GIS inventory and migration</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="eyebrow">Spatial processing</h3>
+                    <ul class="project-list">
+                        <li><a href="/geoplumb/">Geoplumb</a><span>Windowed geospatial processing</span></li>
+                        <li><a href="/terrano/">Terrano</a><span>Raster and terrain analysis</span></li>
+                        <li><a href="/nubis/">Nubis</a><span>Point clouds and geostatistics</span></li>
+                        <li><a href="/panoptes/">Panoptes</a><span>Image segmentation</span></li>
+                        <li><a href="/projicio/">Projicio</a><span>Coordinate transformations</span></li>
+                        <li><a href="/topoi/">Topoi</a><span>Computational geometry</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="eyebrow">Routing and streams</h3>
+                    <ul class="project-list">
+                        <li><a href="/itinera/">Itinera</a><span>Routing and network analysis</span></li>
+                        <li><a href="/geokode/">Geokode</a><span>Geocoding and OSM indexing</span></li>
+                        <li><a href="/fluvius/">Fluvius</a><span>GPS and telemetry streams</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="eyebrow">Agent services</h3>
+                    <ul class="project-list">
+                        <li><a href="/geolang/">GeoLang tool API</a><span>Tool catalog and execution</span></li>
+                        <li><a href="/sibyl/">Sibyl</a><span>Model calls and sessions</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="eyebrow">Supporting repositories</h3>
+                    <ul class="project-list">
+                        <li><a href="https://github.com/GeoLang/geotiff-reader">geotiff-reader</a><span>TIFF and GeoTIFF reader</span></li>
+                        <li><a href="https://github.com/GeoLang/copc-rust">copc-rust</a><span>Cloud-optimized point clouds</span></li>
+                        <li><a href="https://github.com/GeoLang/platform-crates">platform-crates</a><span>Authentication and webhooks</span></li>
+                        <li><a href="https://github.com/GeoLang/infrastructure">infrastructure</a><span>Terraform for AWS</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
-<section class="features">
-<div class="container">
-<h2>Platform Capabilities</h2>
-<p class="subtitle">These capabilities span the source repositories. The Compose files inside each preview archive identify the services and versions it includes.</p>
-<div class="feature-grid">
-<div class="feature-card"><h3>Natural Language Analysis</h3><p>The agent turns questions into geospatial tool calls. Sibyl runs the agent loop and keeps session history in SQLite. GeoLang advertises and runs the tools available on each installation.</p></div>
-<div class="feature-card"><h3>Agent-controlled map</h3><p>ViewTopia sends a map snapshot and a catalog of supported actions with each chat turn. The agent can change the view and add result layers. Text replies render as Markdown.</p></div>
-<div class="feature-card"><h3>Versioned PostGIS</h3><p>Ptolemy branches, commits, merges and diffs spatial datasets. It provides resource roles, Keycloak-based OIDC, and an admin audit log for successful API mutations.</p></div>
-<div class="feature-card"><h3>Live Collaboration</h3><p>Agora holds a shared map as one document of layers, annotations, bookmarks and comments, orders every edit and fans it out to everyone viewing. Per-document members, share links and comment mentions. Taking back your own last edit is the viewer's, not the server's.</p></div>
-<div class="feature-card"><h3>ArcGIS interoperability</h3><p>Verne inspects KML/KMZ, Esri file geodatabases and ArcGIS feature and map services. It reports fidelity and can extract supported data and attachments from geodatabases and services for loading into Ptolemy. KML/KMZ support covers inspection.</p></div>
-<div class="feature-card"><h3>Geoprocessing</h3><p>Ptolemy runs clip, intersect, difference, dissolve, spatial join, voronoi, convex hull, centroid, nearest neighbour, distance matrix, contour, merge, split, simplify and densify on a branch, and buffer as an analytics route. Geodukt's REST service exposes buffer, centroid, clip, dissolve, and simplify as GP-as-a-service.</p></div>
-<div class="feature-card"><h3>3D Tiles</h3><p>TileTopia tiles point clouds and meshes and serves quantized-mesh terrain. The current source adds IFC element coordination and XYZ imagery endpoints. See <a href="https://geolang.github.io/tiletopia/#input-formats">TileTopia's input formats</a>.</p></div>
-<div class="feature-card"><h3>Routing &amp; Network Analysis</h3><p>Shortest path, isochrones, network graph analytics (OD matrix, centrality, connected components). OpenStreetMap-powered.</p></div>
-<div class="feature-card"><h3>Field Collection</h3><p>Collecta is the server: XLSForm import, 21 field types, SQLite persistence, an offline sync queue in the CLI client, and media attachments. ODK Collect fills the forms in over an OpenRosa layer, and publishing a form writes its submissions into a Ptolemy dataset. A field app of our own is on the roadmap.</p></div>
-<div class="feature-card"><h3>Mobile SDK</h3><p>Rust-native mobile SDK, Android only. The Android library fetches tiles over HTTP and draws on Canvas, including MVT. There is no GPU backend and no iOS binding.</p></div>
-<div class="feature-card"><h3>EO &amp; Remote Sensing</h3><p>COG streaming, EO time-series analysis (composites, trend fitting, change detection, anomaly scores, phenology). Panoptes segments imagery through ONNX Runtime. Building weights are published as a release asset. Roads, vegetation and landcover have none and run a threshold heuristic instead.</p></div>
-<div class="feature-card"><h3>Portal &amp; Dashboards</h3><p>Content catalog for maps, layers, and datasets. Configurable dashboards with map, chart, indicator, gauge, list, and rich-text widgets.</p></div>
-<div class="feature-card"><h3>WASM Computational Geometry</h3><p>Topoi compiles to WASM: convex hull, Delaunay, buffer, clip, simplify, and spatial predicates, all exported to the browser.</p></div>
-<div class="feature-card"><h3>Geostatistics</h3><p>Empirical variograms with a fitted spherical model, ordinary kriging onto a grid, Moran's I spatial autocorrelation, Getis-Ord Gi* hot-spot scores.</p></div>
-</div>
-</div>
-</section>
-
-<section class="pricing" id="pricing">
-<div class="container">
-<h2>Self-hosted preview</h2>
-<p class="subtitle">Run the released components from container images.</p>
-<div class="pricing-grid">
-<div class="price-card"><h3>Community release</h3><p>No GeoLang software license fee. You supply the infrastructure, data and any model or map provider accounts your deployment uses.</p><a href="https://github.com/GeoLang/viewtopia/releases" class="outline">View releases</a></div>
-</div>
-</div>
-</section>
-
-<section class="stack">
-<div class="container">
-<h2>Built on 23 Open-Source Modules</h2>
-<div class="stack-list">
-<a class="stack-item" href="https://geolang.github.io/tiletopia"><div><div class="name">TileTopia</div><div class="desc">3D Tiles, terrain and vector tiles</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/viewtopia"><div><div class="name">ViewTopia</div><div class="desc">Unified viewer + agent</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/ptolemy"><div><div class="name">Ptolemy</div><div class="desc">Enterprise geodatabase</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/itinera"><div><div class="name">Itinera</div><div class="desc">Routing + network analysis</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/geokode"><div><div class="name">Geokode</div><div class="desc">Geocoding + OSM ingest</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/terrano"><div><div class="name">Terrano</div><div class="desc">Terrain + EO time-series</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/nubis"><div><div class="name">Nubis</div><div class="desc">Point clouds + geostatistics</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/panoptes"><div><div class="name">Panoptes</div><div class="desc">AI/ML imagery</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/geodukt"><div><div class="name">Geodukt</div><div class="desc">ETL + GP service</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/fluvius"><div><div class="name">Fluvius</div><div class="desc">Real-time geospatial stream processing</div></div></a>
-<a class="stack-item" href="https://github.com/GeoLang/geoplumb"><div><div class="name">Geoplumb</div><div class="desc">Windowed raster, vector, point cloud compute + tiles</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/agora"><div><div class="name">Agora</div><div class="desc">Live map collaboration</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/verne"><div><div class="name">Verne</div><div class="desc">ArcGIS and FileGDB extraction, KML/KMZ inventory</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/projicio"><div><div class="name">Projicio</div><div class="desc">CRS transforms</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/jung"><div><div class="name">Jung</div><div class="desc">Cartographic rendering + symbology</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/geogit"><div><div class="name">GeoGit</div><div class="desc">Versioned geodata</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/topoi"><div><div class="name">Topoi</div><div class="desc">Computational geometry + WASM</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/interiora"><div><div class="name">Interiora</div><div class="desc">Indoor mapping</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/collecta"><div><div class="name">Collecta</div><div class="desc">Field data collection</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/terravista"><div><div class="name">TerraVista</div><div class="desc">Android SDK (camera, tile cache, navigation)</div></div></a>
-<a class="stack-item" href="https://geolang.github.io/fenestra"><div><div class="name">Fenestra</div><div class="desc">OGC WMS/WFS/WMTS + server-side rendering</div></div></a>
-<a class="stack-item" href="https://github.com/GeoLang/geolang"><div><div class="name">GeoLang</div><div class="desc">AI agent</div></div></a>
-<a class="stack-item" href="https://github.com/GeoLang/sibyl"><div><div class="name">Sibyl</div><div class="desc">LLM agent loop + sessions</div></div></a>
-</div>
-</div>
-</section>
-
-<section class="cta">
-<div class="container">
-<h2>Ready to simplify GIS?</h2>
-<p>Download the preview bundle and follow the README inside the archive. Setup uses Docker Engine and Compose v2, Bash, <code>openssl</code>, <code>curl</code>, and GNU <code>md5sum</code>.</p>
-<div class="hero-cta">
-<a href="https://github.com/GeoLang/viewtopia/releases" class="btn-primary">View preview releases</a>
-</div>
-<p style="margin-top:20px;font-family:monospace;color:var(--muted);font-size:.9rem">
-<span style="color:var(--accent);"># Unpack the geolang-platform bundle and follow its README.</span>
-</p>
-</div>
-</section>
-
-<footer>
-<div class="container">
-<p>&copy; 2026 Grok Image Compression Inc. Licensed under AGPL-3.0-or-later.</p>
-</div>
+<footer class="site-footer">
+    <div class="footer-inner container">
+        <p>&copy; 2026 Grok Image Compression Inc.</p>
+        <div class="footer-links">
+            <a href="/docs/migration.html">Migration guide</a>
+            <a href="https://github.com/GeoLang/GeoLang.github.io/blob/master/LICENSE">Site license</a>
+            <a href="https://github.com/orgs/GeoLang/repositories">Repositories</a>
+        </div>
+    </div>
 </footer>
-
 </body>
 </html>

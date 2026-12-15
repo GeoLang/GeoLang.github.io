@@ -1,68 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeoLang - Developer Documentation</title>
 <meta name="description" content="Architecture, infrastructure, and developer guide for the GeoLang geospatial platform.">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0e14;--card:#131820;--border:#1e2a3a;--text:#b8c4d0;--heading:#eaf0f6;--accent:#7c5cf5;--accent2:#00c896;--muted:#6b7a8d;--white:#fff;--code-bg:#0d1117}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.7}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.container{max-width:1140px;margin:0 auto;padding:0 24px}
-nav{padding:20px 0;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:100}
-nav .container{display:flex;align-items:center;justify-content:space-between}
-nav .logo{font-size:1.3rem;font-weight:700;color:var(--heading)}
-nav .links a{margin-left:24px;color:var(--muted);font-size:.95rem}
-nav .links a:hover{color:var(--accent)}
-h1{font-size:2.5rem;color:var(--heading);margin:60px 0 20px;font-weight:700}
-h2{font-size:1.8rem;color:var(--heading);margin:48px 0 16px;padding-top:24px;border-top:1px solid var(--border)}
-h3{font-size:1.3rem;color:var(--heading);margin:32px 0 12px}
-p,li{margin-bottom:12px}
-ul,ol{padding-left:24px}
-code{background:var(--code-bg);padding:2px 6px;border-radius:4px;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.9em}
-pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:20px;overflow-x:auto;margin:16px 0}
-pre code{background:none;padding:0}
-table{width:100%;border-collapse:collapse;margin:16px 0}
-th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
-th{color:var(--heading);font-weight:600;background:var(--card)}
-tr:hover td{background:var(--card)}
-.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.8rem;font-weight:600}
-.badge-green{background:#00c89622;color:var(--accent2)}
-.badge-purple{background:#7c5cf522;color:var(--accent)}
-.badge-yellow{background:#f5a62322;color:#f5a623}
-.toc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px 32px;margin:32px 0}
-.toc h3{margin-top:0}
-.toc ul{list-style:none;padding:0}
-.toc li{margin-bottom:8px}
-.toc a{color:var(--text)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin:16px 0}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
-.card h4{color:var(--heading);margin-bottom:8px}
-.card p{color:var(--muted);font-size:.9rem;margin-bottom:0}
-.mermaid-wrapper{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin:16px 0;overflow-x:auto}
-footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-align:center;color:var(--muted);font-size:.9rem}
-</style>
+<link rel="stylesheet" href="/assets/geolang-pages.css">
 </head>
 <body>
-<nav>
-<div class="container">
-<a href="/" class="logo">GeoLang</a>
-<div class="links">
-<a href="/">Home</a>
-<a href="/docs/">Docs</a>
-<a href="/docs/migration.html">Migration</a>
-<a href="https://github.com/GeoLang">GitHub</a>
-</div>
-</div>
-</nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+        <a class="site-brand" href="/">GeoLang</a>
+        <div class="nav-links">
+            <a href="/#projects">Projects</a>
+            <a aria-current="page" href="/docs/">Developer docs</a>
+            <a href="/docs/migration.html">Migration</a>
+            <a class="nav-source" href="https://github.com/GeoLang">GitHub</a>
+        </div>
+    </nav>
+</header>
 
-<div class="container">
+<main id="main">
+<div class="container article">
 <h1>Developer Documentation</h1>
 <p>Architecture, infrastructure, and developer guide for the GeoLang geospatial platform.</p>
-
 <div class="toc">
 <h3>Table of Contents</h3>
 <ul>
@@ -76,10 +38,8 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 <li><a href="#api">API Reference</a></li>
 </ul>
 </div>
-
 <h2 id="architecture">Architecture Overview</h2>
 <p>GeoLang is a modular geospatial platform with 23 product modules. Twenty-one are Rust services, libraries, or command-line tools. The GeoLang tool service is Python, and ViewTopia is TypeScript and React. Docker Compose runs the platform. The <a href="https://github.com/orgs/GeoLang/repositories">organization repository list</a> also includes supporting projects and the archived fork.</p>
-
 <div class="mermaid-wrapper">
 <pre><code>┌─────────────────────────────────────────────────────────────────────┐
 │                                                                     │
@@ -131,7 +91,6 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 │  submissions live in per-service volumes.                           │
 └─────────────────────────────────────────────────────────────────────┘</code></pre>
 </div>
-
 <h3>Design Principles</h3>
 <ul>
 <li><strong>Independent repositories</strong>: Each component keeps its own releases, CI, tests, and dependency policy</li>
@@ -140,9 +99,8 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 <li><strong>Contained unsafe Rust</strong>: Unsafe code is limited to native library, plugin, GPU, and mobile FFI boundaries</li>
 <li><strong>Error propagation</strong>: <code>thiserror</code> for library errors, <code>anyhow</code> for CLI</li>
 </ul>
-
 <h2 id="repositories">Repository Map</h2>
-<table>
+<div aria-label="Repository Map" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr><th>Repository</th><th>Purpose</th><th>Type</th><th>Docs</th></tr>
 </thead>
@@ -156,7 +114,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 <tr><td><a href="https://github.com/GeoLang/terrano">terrano</a></td><td>Raster algebra, terrain analysis, and contour generation</td><td><span class="badge badge-yellow">Library</span></td><td><a href="https://geolang.github.io/terrano/">API</a></td></tr>
 <tr><td><a href="https://github.com/GeoLang/ptolemy">ptolemy</a></td><td>Versioned PostGIS feature store with branch, diff, merge, audit, and spatial APIs</td><td><span class="badge badge-purple">Server</span></td><td><a href="https://geolang.github.io/ptolemy/">API</a></td></tr>
 <tr><td><a href="https://github.com/GeoLang/geodukt">geodukt</a></td><td>Validated, lineage-tracked geospatial pipeline manifests, run over HTTP or from the CLI</td><td><span class="badge badge-purple">Server</span></td><td><a href="https://geolang.github.io/geodukt/">API</a></td></tr>
-<tr><td><a href="https://github.com/GeoLang/geoplumb">geoplumb</a></td><td>Pull-based windowed compute over raster, vector, and point cloud chunks from COG, STAC, GDAL, GeoJSON, GeoPackage, LAS, and COPC sources, served as XYZ tiles with zonal statistics</td><td><span class="badge badge-purple">Server</span></td><td>n/a</td></tr>
+<tr><td><a href="https://github.com/GeoLang/geoplumb">geoplumb</a></td><td>Pull-based windowed compute over raster, vector, and point cloud chunks from COG, STAC, GDAL, GeoJSON, GeoPackage, LAS, and COPC sources, served as XYZ tiles with zonal statistics</td><td><span class="badge badge-purple">Server</span></td><td><a href="/geoplumb/">Project page</a></td></tr>
 <tr><td><a href="https://github.com/GeoLang/geogit">geogit</a></td><td>Geospatial data versioning and diff</td><td><span class="badge badge-yellow">CLI</span></td><td><a href="https://geolang.github.io/geogit/">API</a></td></tr>
 <tr><td><a href="https://github.com/GeoLang/jung">jung</a></td><td>Cartographic rendering + symbology engine</td><td><span class="badge badge-yellow">Library</span></td><td><a href="https://geolang.github.io/jung/">API</a></td></tr>
 <tr><td><a href="https://github.com/GeoLang/fluvius">fluvius</a></td><td>Real-time geospatial stream processing (GPS, IoT, telemetry)</td><td><span class="badge badge-yellow">CLI</span></td><td><a href="https://geolang.github.io/fluvius/">API</a></td></tr>
@@ -167,17 +125,14 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 <tr><td><a href="https://github.com/GeoLang/terravista">terravista</a></td><td>Android map SDK: camera and tile math in Rust, tile fetching and Canvas drawing in the Kotlin library</td><td><span class="badge badge-yellow">Library</span></td><td><a href="https://geolang.github.io/terravista/">API</a></td></tr>
 <tr><td><a href="https://github.com/GeoLang/collecta">collecta</a></td><td>Field data collection server: form schemas, submissions, XLSForm import, and an OpenRosa layer ODK Collect submits to</td><td><span class="badge badge-purple">Server</span></td><td><a href="https://geolang.github.io/collecta/">API</a></td></tr>
 <tr><td><a href="https://github.com/GeoLang/interiora">interiora</a></td><td>Indoor venue maps, wayfinding, and fingerprint positioning</td><td><span class="badge badge-purple">Server</span></td><td><a href="https://geolang.github.io/interiora/">API</a></td></tr>
-<tr><td><a href="https://github.com/GeoLang/sibyl">sibyl</a></td><td>LLM agent loop: OpenAI-compatible chat completions, sqlite sessions, HTTP tool dispatch</td><td><span class="badge badge-purple">Server</span></td><td>n/a</td></tr>
-<tr><td><a href="https://github.com/GeoLang/geolang">geolang</a></td><td>Python tool service and viewer protocol for the agent. <code>GET /tools</code> lists the tools available on the installation.</td><td><span class="badge badge-purple">Server</span></td><td><a href="https://github.com/GeoLang/geolang/blob/master/docs/api_reference.md">API</a></td></tr>
+<tr><td><a href="https://github.com/GeoLang/sibyl">sibyl</a></td><td>LLM agent loop: OpenAI-compatible chat completions, sqlite sessions, HTTP tool dispatch</td><td><span class="badge badge-purple">Server</span></td><td><a href="/sibyl/">Project page</a></td></tr>
+<tr><td><a href="https://github.com/GeoLang/geolang">geolang</a></td><td>Python tool service and viewer protocol for the agent. <code>GET /tools</code> lists the tools available on the installation.</td><td><span class="badge badge-purple">Server</span></td><td><a href="/geolang/">Project page</a> · <a href="https://github.com/GeoLang/geolang/blob/master/docs/api_reference.md">API</a></td></tr>
 <tr><td><a href="https://github.com/GeoLang/verne">verne</a></td><td>KML/KMZ inventory, and read-only extraction of supported data from file geodatabases and ArcGIS feature and map services. Includes a fidelity report and a Ptolemy loader.</td><td><span class="badge badge-yellow">CLI</span></td><td><a href="https://geolang.github.io/verne/">Page</a></td></tr>
 </tbody>
-</table>
-
+</table></div>
 <h2 id="infrastructure">Infrastructure &amp; CI/CD</h2>
-
 <h3>GitHub Actions Workflows</h3>
 <p>Every product repository has a CI workflow. Most Rust repositories also publish release binaries and rustdoc. ViewTopia adds full-stack Docker, panel sweep, load, and platform end-to-end workflows.</p>
-
 <div class="grid">
 <div class="card">
 <h4>ci.yml</h4>
@@ -192,14 +147,12 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 <p>Present in repositories that publish rustdoc. Documentation is deployed to <code>https://geolang.github.io/{repo}/</code>.</p>
 </div>
 </div>
-
 <h3>Dependency Management</h3>
 <ul>
 <li><strong>Renovate</strong>: Weekly updates for Cargo, npm, and GitHub Actions dependencies, grouped non-major and held three days after release. Each repo's <code>renovate.json</code> extends the shared policy in <a href="https://github.com/GeoLang/renovate-config">renovate-config</a></li>
 <li><strong>cargo-deny</strong>: License allowlist, ban duplicate detection, source verification</li>
 <li><strong>Allowed licenses</strong>: MIT, Apache-2.0, Apache-2.0 WITH LLVM-exception, BSD-2/3-Clause, ISC, Unicode-3.0, Unicode-DFS-2016, Zlib, MPL-2.0, AGPL-3.0-or-later, OpenSSL, CC0-1.0, WTFPL, NCSA, BSL-1.0, CDLA-Permissive-2.0. <code>ring</code> is the one per-crate exception</li>
 </ul>
-
 <h3>Templates &amp; Governance</h3>
 <ul>
 <li><strong>CONTRIBUTING.md</strong> describes the contribution workflow. Repositories without a local copy use the organization default in <a href="https://github.com/GeoLang/.github">.github</a>.</li>
@@ -207,9 +160,7 @@ footer{padding:40px 0;border-top:1px solid var(--border);margin-top:80px;text-al
 <li><strong>PR template</strong>: Description, changes, testing checklist, in the same repositories as the issue templates</li>
 <li><strong>CHANGELOG.md</strong>: Every repository in the map has one, and all but geoplumb have an <code>[Unreleased]</code> section. Keep a Changelog and semantic versioning are named in seven of them</li>
 </ul>
-
 <h2 id="development">Development Guide</h2>
-
 <h3>Prerequisites</h3>
 <pre><code># Rust toolchain (stable)
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -221,9 +172,8 @@ cargo install cargo-deny cargo-llvm-cov
 # For server development, bring up the platform stack from viewtopia.
 # scripts/platform-up.sh generates the shared JWT secret into .env.platform,
 # fetches the OSM extract, and waits on every healthcheck.
-cd viewtopia && ./scripts/platform-up.sh
+cd viewtopia &amp;&amp; ./scripts/platform-up.sh
 </code></pre>
-
 <h3>Clone All Repos</h3>
 <pre><code>#!/bin/bash
 REPOS=(agora collecta fenestra fluvius geodukt geogit geokode geolang \
@@ -234,7 +184,6 @@ for repo in "${REPOS[@]}"; do
   git clone git@github.com:GeoLang/${repo}.git ~/src/${repo}
 done
 </code></pre>
-
 <h3>Rust Workflow</h3>
 <pre><code># Before every commit (non-negotiable):
 cargo fmt --all
@@ -242,7 +191,6 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all
 cargo deny check licenses sources bans
 </code></pre>
-
 <h3>Docker Compose (Development)</h3>
 <pre><code># Published host ports:
 # PostGIS        → :5432
@@ -260,9 +208,7 @@ cargo deny check licenses sources bans
 # on :5174, at /agora/, /collecta/, /plumb/, /api/indoor/,
 # /api/pipeline/runs and /jupyter/.
 </code></pre>
-
 <h2 id="testing">Testing Strategy</h2>
-
 <h3>Test Pyramid</h3>
 <ul>
 <li><strong>Unit tests</strong>: In-module <code>#[cfg(test)]</code> blocks for internal logic</li>
@@ -272,7 +218,6 @@ cargo deny check licenses sources bans
 <li><strong>Platform end-to-end</strong>: Playwright tests in <code>viewtopia/tests/e2e</code> run by <code>playwright.platform.config.js</code> against the composed stack, no stubs</li>
 <li><strong>Coverage</strong>: <code>cargo llvm-cov</code> with reports uploaded to Codecov in CI</li>
 </ul>
-
 <h3>Running Benchmarks</h3>
 <pre><code># Run all benchmarks for a crate
 cargo bench -p topoi-core
@@ -285,7 +230,6 @@ cargo bench -p geokode-core -- --save-baseline main
 # ... make changes ...
 cargo bench -p geokode-core -- --baseline main
 </code></pre>
-
 <h3>Coverage Report</h3>
 <pre><code># Generate HTML coverage report
 cargo llvm-cov --all-features --workspace --html --open
@@ -293,9 +237,7 @@ cargo llvm-cov --all-features --workspace --html --open
 # Generate LCOV for CI
 cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
 </code></pre>
-
 <h2 id="security">Security &amp; Supply Chain</h2>
-
 <h3>cargo-deny Configuration</h3>
 <p>Every Rust repository except sibyl includes a <code>deny.toml</code> that enforces:</p>
 <ul>
@@ -304,7 +246,6 @@ cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
 <li><strong>Source verification</strong>: Registries other than crates.io fail the check. Git sources outside <code>allow-git</code> and <code>allow-org</code> print a warning and do not fail it</li>
 <li><strong>Ban detection</strong>: Warns on duplicate crate versions in dependency tree</li>
 </ul>
-
 <h3>Security Practices</h3>
 <ul>
 <li>Unsafe Rust is kept at native library, plugin, GPU, and FFI boundaries</li>
@@ -313,9 +254,7 @@ cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
 <li>TLS: the Compose stack serves plain HTTP on port 5174 and expects your own TLS terminator in front. The AWS Terraform in <a href="https://github.com/GeoLang/infrastructure">infrastructure</a> terminates TLS at CloudFront</li>
 <li>Secrets via environment variables, never hardcoded</li>
 </ul>
-
 <h2 id="deployment">Deployment</h2>
-
 <h3>Release Process</h3>
 <ol>
 <li>Update <code>CHANGELOG.md</code> under <code>[Unreleased]</code> → <code>[x.y.z] - YYYY-MM-DD</code></li>
@@ -323,7 +262,6 @@ cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
 <li>Create and push a git tag: <code>git tag -a v0.2.0 -m "Release v0.2.0" &amp;&amp; git push --tags</code></li>
 <li>GitHub Actions builds binaries and creates a GitHub Release</li>
 </ol>
-
 <h3>Docker</h3>
 <pre><code># Self-hosted preview: download geolang-platform-&lt;tag&gt;.tar.gz
 # from ViewTopia Releases and follow the README inside the archive.
@@ -337,7 +275,6 @@ cd viewtopia
 ./scripts/platform-up.sh              # or, with .env.platform already written:
 docker compose --env-file .env.platform -f docker-compose.platform.yml up --build
 </code></pre>
-
 <h3>Production Notes</h3>
 <ul>
 <li><strong>Observability</strong>: Rust HTTP services use tracing and expose logs through their containers. Set <code>RUST_LOG=info</code>, or a service-specific filter such as <code>geokode=debug</code>, to control verbosity.</li>
@@ -345,7 +282,6 @@ docker compose --env-file .env.platform -f docker-compose.platform.yml up --buil
 <li><strong>Load Testing</strong>: <a href="https://github.com/GeoLang/viewtopia/tree/master/loadtest">viewtopia/loadtest</a> exercises the composed platform with k6.</li>
 <li><strong>Health Checks</strong>: Services used by the composed platform expose health routes consumed by Docker Compose and the platform tests.</li>
 </ul>
-
 <h2 id="api">API Reference</h2>
 <p>Each repository below publishes a project page at <code>https://geolang.github.io/{repo}/</code>, with its rustdoc underneath at <code>/api/</code>. Jung is the exception: its rustdoc has no redirect at <code>/api/</code>, so enter it at <code>/jung/api/jung_core/index.html</code>.</p>
 <div class="grid">
@@ -367,13 +303,18 @@ docker compose --env-file .env.platform -f docker-compose.platform.yml up --buil
 <div class="card"><h4><a href="https://geolang.github.io/collecta/">Collecta</a></h4><p>Forms, field collection, validation</p></div>
 <div class="card"><h4><a href="https://geolang.github.io/interiora/">Interiora</a></h4><p>Indoor mapping, routing, positioning</p></div>
 </div>
-
 </div>
+</main>
 
-<footer>
-<div class="container">
-<p>&copy; 2026 Grok Image Compression Inc. Licensed under AGPL-3.0-or-later. <a href="https://github.com/GeoLang">GitHub</a></p>
-</div>
+<footer class="site-footer">
+    <div class="footer-inner container">
+        <div>
+<p>© 2026 Grok Image Compression Inc. Licensed under AGPL-3.0-or-later. <a href="/">GitHub</a></p>
+        </div>
+        <div class="footer-links">
+            <a href="/#projects">All projects</a>
+        </div>
+    </div>
 </footer>
 </body>
 </html>
