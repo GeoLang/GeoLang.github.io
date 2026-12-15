@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeoLang | Open-source geospatial software</title>
-<meta name="description" content="Explore GeoLang capabilities for BIM coordination, satellite imagery processing, segmentation, and web GIS.">
+<meta name="description" content="GeoLang is an open-source GIS platform for browser mapping, spatial analysis, and self-hosted map and data services.">
 <link rel="stylesheet" href="/assets/geolang-pages.css">
 </head>
 <body>
@@ -25,11 +25,29 @@
     <section class="hero">
         <div class="hero-content container">
             <h1><span>GeoLang</span></h1>
-            <p class="hero-sub">Open-source tools for mapping, spatial analysis, and data services.</p>
+            <p class="hero-sub">GeoLang is an open-source GIS platform. Use it to open and analyze spatial data in a browser, process satellite imagery and 3D models, and publish maps and datasets for others to use.</p>
             <div class="hero-actions">
                 <a class="btn btn-accent" href="#capabilities">Explore capabilities</a>
                 <a class="btn" href="/docs/">Developer docs</a>
                 <a class="btn" href="https://github.com/GeoLang/viewtopia/releases">Self-hosted releases</a>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="using-geolang">
+        <div class="container">
+            <h2 id="using-geolang">How you use GeoLang</h2>
+            <div class="grid">
+                <article class="feature-card">
+                    <h3>Work in the browser</h3>
+                    <p>Open local spatial files in ViewTopia and explore them on a 2D map or 3D globe. Run spatial SQL or tools such as buffer, intersect, and spatial join. Export the resulting layers for use elsewhere.</p>
+                    <p><a href="/viewtopia/">ViewTopia browser viewer</a></p>
+                </article>
+                <article class="feature-card">
+                    <h3>Run your own GIS services</h3>
+                    <p>Deploy the stack with Docker Compose to publish tiles, keep versioned datasets in PostGIS, and let a team edit shared maps. The developer guide shows how the services connect. Each release bundle lists the versions it includes.</p>
+                    <p><a href="/docs/#architecture">Platform architecture</a></p>
+                </article>
             </div>
         </div>
     </section>
@@ -40,44 +58,62 @@
             <ul class="capability-grid">
                 <li class="feature-card">
                     <h3>BIM coordination</h3>
+                    <p>Review a building or infrastructure model alongside the surrounding map.</p>
                     <ul>
-                        <li>Place georeferenced IFC models on a map.</li>
-                        <li>Compare revisions and exchange BCF issues.</li>
-                        <li>Cut model sections and export DXF.</li>
+                        <li>Place IFC models and inspect individual elements.</li>
+                        <li>Compare revisions and exchange issues in BCF.</li>
+                        <li>Cut sections, export DXF, or check requirements with the optional IDS service.</li>
                     </ul>
                     <p class="capability-link"><a href="/tiletopia/#bim">BIM in TileTopia</a></p>
                 </li>
                 <li class="feature-card">
                     <h3>Satellite imagery processing</h3>
+                    <p>Prepare raw satellite scenes for mapping and land-cover classification.</p>
                     <ul>
-                        <li>RPC orthorectification with elevation data.</li>
-                        <li>Reflectance calibration and pansharpening.</li>
-                        <li>Extract texture, classify pixels, and score accuracy.</li>
+                        <li>Orthorectify imagery onto a map grid using RPC sensor models and elevation data.</li>
+                        <li>Calibrate reflectance, pansharpen multispectral bands, and extract texture.</li>
+                        <li>Classify pixels with k-means or a random forest and score accuracy against validation data.</li>
                     </ul>
                     <p class="capability-link"><a href="/geoplumb/#satellite-imagery">Satellite imagery in Geoplumb</a></p>
                 </li>
                 <li class="feature-card">
                     <h3>Image segmentation</h3>
                     <ul>
-                        <li>Extract building footprints as GeoJSON with Panoptes.</li>
-                        <li>Mean-shift segmentation in Geoplumb is in development.</li>
+                        <li>Use Panoptes with an ONNX model to turn aerial or satellite images into building footprint polygons and export them as GeoJSON.</li>
+                        <li>Use the change detection tool to compare two images and export areas of change.</li>
                     </ul>
+                    <p>Geoplumb’s mean-shift segmentation is in development.</p>
                     <p class="capability-link"><a href="/panoptes/#segmentation">Segmentation in Panoptes</a></p>
                 </li>
                 <li class="feature-card">
                     <h3>3D tiles and terrain</h3>
-                    <p>Serve point clouds, Gaussian splats, meshes, and elevation tiles.</p>
+                    <p>Convert LiDAR point clouds, Gaussian splats, and meshes into 3D Tiles for viewing in Cesium. TileTopia also turns elevation models into terrain tiles and serves georeferenced imagery as map tiles.</p>
                     <p class="capability-link"><a href="/tiletopia/#input-formats">TileTopia input formats</a></p>
                 </li>
                 <li class="feature-card">
                     <h3>Live map collaboration</h3>
-                    <p>Share a map and edit its layers, annotations, and comments together.</p>
+                    <p>Invite teammates to view or edit the same map. Agora synchronizes layers, annotations, bookmarks, and comments so everyone sees the current document.</p>
                     <p class="capability-link"><a href="/agora/#overview">Live maps in Agora</a></p>
                 </li>
                 <li class="feature-card">
                     <h3>Versioned geodata</h3>
-                    <p>Branch, compare, and merge PostGIS datasets.</p>
+                    <p>Keep spatial datasets in PostGIS, edit on a branch, compare feature changes, and merge reviewed edits. Ptolemy serves the data through REST and OGC API Features. Fenestra provides WMS, WFS, and WMTS.</p>
                     <p class="capability-link"><a href="/ptolemy/#versioning">Versioning in Ptolemy</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>Field data collection</h3>
+                    <p>Import XLSForm surveys into Collecta, fill them in with ODK Collect, and manage submissions with locations and attachments. Publish the submissions to a Ptolemy dataset for mapping.</p>
+                    <p class="capability-link"><a href="/collecta/#features">Field forms in Collecta</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>Routing and geocoding</h3>
+                    <p>Find places from OpenStreetMap data with Geokode. Use Itinera to compute routes, find areas reachable within a travel-time limit, and match GPS tracks to roads.</p>
+                    <p class="capability-link"><a href="/itinera/#api">Itinera routing API</a> · <a href="/geokode/">Geokode</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>Natural-language analysis</h3>
+                    <p>With a model configured, ask questions about map data in ViewTopia. The agent can call the geospatial tools available on that installation and add result layers to the map.</p>
+                    <p class="capability-link"><a href="/geolang/">GeoLang tool API</a></p>
                 </li>
             </ul>
         </div>
