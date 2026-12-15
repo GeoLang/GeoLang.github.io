@@ -187,10 +187,13 @@ main > section:not(.hero) {
 
 .project-groups { gap: 2rem clamp(1rem, 4vw, 3rem); }
 .project-groups h3 { margin-block-start: 0; }
-.project-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .55rem; font-size: .9rem; }
+.project-list li { display: grid; grid-template-columns: minmax(0, 1fr) 6.25rem; align-items: start; gap: .5rem; font-size: .9rem; }
 .project-list li + li { margin-block-start: .55rem; }
-.project-list a { font-weight: 650; }
-.project-list span { color: var(--muted); }
+.project-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .55rem; }
+.project-info a { font-weight: 650; }
+.project-info span { color: var(--muted); }
+.build-status { display: flex; justify-content: end; align-items: center; min-block-size: 1.5rem; }
+.build-status img { display: block; max-inline-size: 100%; block-size: auto; max-block-size: 1.25rem; }
 
 .card, .feature-card, .eco-card {
     min-inline-size: 0;
