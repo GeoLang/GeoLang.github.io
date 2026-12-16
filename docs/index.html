@@ -40,57 +40,55 @@
 </div>
 <h2 id="architecture">Architecture Overview</h2>
 <p>GeoLang is a modular geospatial platform with 23 product modules. Twenty-one are Rust services, libraries, or command-line tools. The GeoLang tool service is Python, and ViewTopia is TypeScript and React. Docker Compose runs the platform. The <a href="https://github.com/orgs/GeoLang/repositories">organization repository list</a> also includes supporting projects and the archived fork.</p>
-<div class="mermaid-wrapper">
-<pre><code>┌─────────────────────────────────────────────────────────────────────┐
-│                                                                     │
-│      Browser: the ViewTopia SPA, served by nginx on :5174.          │
-│      Every backend is reached same-origin through that proxy.       │
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
-                                 │
-                                 ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                        Proxied services                             │
-│                                                                     │
-│  /api/*                     ptolemy    features, geoprocessing      │
-│  /tiles/*  /martin/*        tiletopia  3D Tiles, terrain, COG       │
-│  /api/v1/auth/  .../portal/ tiletopia  tokens, portal catalog       │
-│  /api/geocode/*             geokode    forward, reverse, complete   │
-│  /api/route  /api/network/  itinera    routing, isochrones, graph   │
-│  /ogc/*                     fenestra   WMS, WFS, WMTS, WCS, API     │
-│  /agora/*                   agora      live shared map documents    │
-│  /collecta/*                collecta   OpenRosa, field submissions  │
-│  /plumb/*                   geoplumb   windowed raster tiles        │
-│  /api/indoor/*              interiora  venues, indoor wayfinding    │
-│  /api/pipeline/runs         geodukt    ETL manifest runs            │
-│  /jupyter/*                 jupyter    notebook kernels             │
-│  /agent/*                   geolang    NL to GIS tools, executor    │
-│                                                                     │
-│  geolang hands each run to sibyl, which calls the LLM, keeps        │
-│  sessions in sqlite, and dispatches tool calls back to /tools.      │
-│  fenestra reads its features from ptolemy's REST API.               │
-└─────────────────────────────────────────────────────────────────────┘
-                                 │
-                                 ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                    Libraries and command lines                      │
-│                                                                     │
-│  topoi (geometry)      projicio (CRS)      terrano (raster)         │
-│  nubis (point clouds)  jung (cartography)  fluvius (streams, CLI)   │
-│  panoptes (imagery ML) geogit (geodata VCS, CLI)                    │
-│  verne (foreign-format migration, CLI)                              │
-│  terravista (mobile SDK, Android over a C FFI)                      │
-└─────────────────────────────────────────────────────────────────────┘
-                                 │
-                                 ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                            Data layer                               │
-│                                                                     │
-│  PostGIS :5432, one database for ptolemy and one for agora.         │
-│  Only ptolemy and agora talk to it. Tiles, sessions and field       │
-│  submissions live in per-service volumes.                           │
-└─────────────────────────────────────────────────────────────────────┘</code></pre>
-</div>
+<pre class="text-diagram" tabindex="0" role="region" aria-label="GeoLang platform architecture diagram"><code>+------------------------------------------------------------------------------+
+|                                                                              |
+|            Browser: the ViewTopia SPA, served by nginx on :5174.             |
+|           Every backend is reached same-origin through that proxy.           |
+|                                                                              |
++---------------------------------------+--------------------------------------+
+                                        |
+                                        v
++---------------------------------------+--------------------------------------+
+|                               Proxied services                               |
+|                                                                              |
+| /api/*                      ptolemy     features, geoprocessing              |
+| /tiles/*  /martin/*         tiletopia   3D Tiles, terrain, COG               |
+| /api/v1/auth/  .../portal/  tiletopia   tokens, portal catalog               |
+| /api/geocode/*              geokode     forward, reverse, complete           |
+| /api/route  /api/network/   itinera     routing, isochrones, graph           |
+| /ogc/*                      fenestra    WMS, WFS, WMTS, WCS, API             |
+| /agora/*                    agora       live shared map documents            |
+| /collecta/*                 collecta    OpenRosa, field submissions          |
+| /plumb/*                    geoplumb    windowed raster tiles                |
+| /api/indoor/*               interiora   venues, indoor wayfinding            |
+| /api/pipeline/runs          geodukt     ETL manifest runs                    |
+| /jupyter/*                  jupyter     notebook kernels                     |
+| /agent/*                    geolang     NL to GIS tools, executor            |
+|                                                                              |
+| geolang hands each run to sibyl, which calls the LLM, keeps                  |
+| sessions in sqlite, and dispatches tool calls back to /tools.                |
+| fenestra reads its features from ptolemy's REST API.                         |
++---------------------------------------+--------------------------------------+
+                                        |
+                                        v
++---------------------------------------+--------------------------------------+
+|                         Libraries and command lines                          |
+|                                                                              |
+| topoi (geometry)      projicio (CRS)      terrano (raster)                   |
+| nubis (point clouds)  jung (cartography)  fluvius (streams, CLI)             |
+| panoptes (imagery ML) geogit (geodata VCS, CLI)                              |
+| verne (foreign-format migration, CLI)                                        |
+| terravista (mobile SDK, Android over a C FFI)                                |
++---------------------------------------+--------------------------------------+
+                                        |
+                                        v
++---------------------------------------+--------------------------------------+
+|                                  Data layer                                  |
+|                                                                              |
+| PostGIS :5432, one database for ptolemy and one for agora.                   |
+| Only ptolemy and agora talk to it. Tiles, sessions and field                 |
+| submissions live in per-service volumes.                                     |
++------------------------------------------------------------------------------+</code></pre>
 <h3>Design Principles</h3>
 <ul>
 <li><strong>Independent repositories</strong>: Each component keeps its own releases, CI, tests, and dependency policy</li>

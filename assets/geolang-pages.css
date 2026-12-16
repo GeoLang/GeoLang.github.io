@@ -241,6 +241,7 @@ pre {
 
 pre { overflow-wrap: normal; }
 pre code { padding: 0; background: none; color: inherit; font-size: inherit; overflow-wrap: normal; }
+.text-diagram { white-space: pre; font-variant-ligatures: none; }
 .table-scroll { overflow-x: auto; margin-block: 1rem 1.5rem; border: 1px solid var(--border); border-radius: .8rem; }
 table { inline-size: 100%; border-collapse: collapse; text-align: start; font-size: .875rem; }
 th, td { text-align: start; vertical-align: top; padding: .65rem .85rem; border-block-end: 1px solid var(--border); }
