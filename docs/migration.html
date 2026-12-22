@@ -62,8 +62,9 @@ cd viewtopia
 </div>
 <div class="step">
 <h4>Create a dataset and branch in Ptolemy</h4>
+<p>A new dataset is private, and the user in <code>--created-by</code> gets an admin grant on it. Your user id is the <code>sub</code> claim of your Ptolemy token. For an API key it is the <code>apikey:</code> id that <code>ptolemy api-key list</code> prints. Add <code>--public</code> to let anyone read the dataset without signing in.</p>
 <pre><code># Create dataset
-ptolemy dataset create "buildings" --srid 4326 --geometry-type polygon --created-by admin
+ptolemy dataset create "buildings" --srid 4326 --geometry-type polygon --created-by &lt;your user id&gt;
 
 # Note the dataset ID from output, e.g. 019...
 # Create a branch
@@ -124,6 +125,7 @@ verne extract wells.gdb --out ./wells-extract --operator you@example.com
 # create what the sidecar describes in a running Ptolemy
 export VERNE_PTOLEMY_TOKEN=&lt;a bearer token that may write&gt;
 verne load ./wells-extract --ptolemy http://localhost:3000</code></pre>
+<p>The loaded datasets are private and belong to the token's user. <code>--project &lt;project id&gt;</code> attaches them to a Ptolemy project, so its members can read them.</p>
 <p>A private feature service reads <code>VERNE_ARCGIS_TOKEN</code>, or mints its own
 from <code>VERNE_ARCGIS_CLIENT_ID</code> and <code>VERNE_ARCGIS_CLIENT_SECRET</code>.</p>
 <p>To use supported ArcGIS symbology in ViewTopia, add the loaded dataset through the Vector Tiles panel. Ptolemy translates the stored style to MapLibre layers and lists losses in its style response.</p>
@@ -138,8 +140,9 @@ ogr2ogr -f GeoJSON parcels.geojson input.gdb parcels
 # Or as GeoPackage:
 ogr2ogr -f GPKG export.gpkg input.gdb</code></pre>
 <h3>Import into GeoLang</h3>
+<p>Add <code>--public</code> to let anyone read the dataset. It is private without it.</p>
 <pre><code># Same as above: create a dataset and a branch, then import
-ptolemy dataset create "parcels" --srid 4326 --geometry-type polygon --created-by admin
+ptolemy dataset create "parcels" --srid 4326 --geometry-type polygon --created-by &lt;your user id&gt;
 ptolemy branch create --dataset &lt;id&gt; "main" --created-by admin
 ptolemy import --branch &lt;id&gt; parcels.geojson --author admin</code></pre>
 <h2 id="from-mapbox">Migrating from Mapbox</h2>
