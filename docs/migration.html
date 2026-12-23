@@ -83,7 +83,7 @@ ptolemy import --branch &lt;branch-id&gt; export.gpkg --author admin -m "Import 
 </div>
 <div class="step">
 <h4>Serve the data over OGC</h4>
-<p>Fenestra names each layer after its Ptolemy dataset and serves its <code>main</code> branch, falling back to the first branch when needed.</p>
+<p>Fenestra serves each Ptolemy dataset as a layer. The layer name is the dataset id and the title is the dataset name. It serves the <code>main</code> branch, or the first branch when there is no <code>main</code>.</p>
 <p>QGIS, ArcGIS Pro, and GDAL can read its WMS 1.3.0, WFS 2.0.0, WMTS 1.0.0, WCS 2.0.1, and OGC API Features and Tiles endpoints.</p>
 <p>Set <code>FENESTRA_PUBLIC_URL</code> to the externally reachable base URL, including the path prefix. The capabilities documents default to the container's bind address when this setting is absent.</p>
 </div>
