@@ -28,6 +28,7 @@
 <div class="toc">
 <h3>Table of Contents</h3>
 <ul>
+<li><a href="#start">Where to start</a></li>
 <li><a href="#architecture">Architecture Overview</a></li>
 <li><a href="#repositories">Repository Map</a></li>
 <li><a href="#infrastructure">Infrastructure &amp; CI/CD</a></li>
@@ -38,6 +39,18 @@
 <li><a href="#api">API Reference</a></li>
 </ul>
 </div>
+<h2 id="start">Where to start</h2>
+<div aria-label="Where to start" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr><th>Your work</th><th>Start with</th><th>Then</th></tr>
+</thead>
+<tbody>
+<tr><td>Questions about a place</td><td><a href="https://github.com/GeoLang/viewtopia/blob/master/docs/real-estate.md">Parcels, sales and site scoring</a></td><td><a href="https://github.com/GeoLang/viewtopia/blob/master/docs/reference.md#ai-agent">Chat</a> · <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/reference.md#collaboration">Shared maps</a></td></tr>
+<tr><td>GIS and environmental analysis</td><td><a href="https://github.com/GeoLang/viewtopia/blob/master/docs/reference.md#raster-tools">Raster tools</a></td><td><a href="https://github.com/GeoLang/viewtopia/blob/master/docs/reference.md#data--layers">Data and layers</a> · <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/reference.md#satellite-images">Satellite images</a> · <a href="https://github.com/GeoLang/geoplumb/blob/master/docs/reference.md">Geoplumb</a> · <a href="/docs/migration.html">Migration from ArcGIS and GeoServer</a></td></tr>
+<tr><td>Buildings and infrastructure</td><td><a href="/tiletopia/#bim">BIM in TileTopia</a></td><td><a href="/tiletopia/#input-formats">Input formats</a> · <a href="https://github.com/GeoLang/tiletopia/blob/master/docs/reference.md">TileTopia reference</a></td></tr>
+<tr><td>Apps and platforms</td><td><a href="#deployment">Deployment</a></td><td><a href="#api">APIs</a> · <a href="/tiletopia/#comparison">Cesium ion compatible API</a> · <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/plugins.md">Plugins</a> · <a href="https://github.com/GeoLang/geolang/blob/master/docs/reference.md#mcp-for-outside-agents">MCP for agents</a></td></tr>
+</tbody>
+</table></div>
 <h2 id="architecture">Architecture Overview</h2>
 <p>GeoLang is a modular geospatial platform with 23 product modules. Twenty-one are Rust services, libraries, or command-line tools. The GeoLang tool service is Python, and ViewTopia is TypeScript and React. Docker Compose runs the platform. The <a href="https://github.com/orgs/GeoLang/repositories">organization repository list</a> also includes supporting projects and the archived fork.</p>
 <pre class="text-diagram" tabindex="0" role="region" aria-label="GeoLang platform architecture diagram"><code>+------------------------------------------------------------------------------+
