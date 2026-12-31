@@ -25,6 +25,13 @@
 <div class="container article">
 <h1>Migration Guide</h1>
 <p>Step-by-step instructions for migrating from existing GIS platforms to GeoLang.</p>
+<h2 id="open-a-project">Open a QGIS or ArcGIS project</h2>
+<ol>
+<li>Put the project and its data files in one zip. Zip a <code>.gdb</code> folder with them.</li>
+<li>Drop the zip on the map.</li>
+<li>Read the report. If a file is missing, press <strong>Add files</strong>.</li>
+</ol>
+<p>ArcGIS Pro projects must be saved in version 3. Rasters and geodatabases need an account. Joins, layouts, database tables and symbol sizes are not carried over. See <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/reference.md#projects-of-other-gis-programs">what is read from a project</a>.</p>
 <h2 id="from-geoserver">Migrating from GeoServer</h2>
 <p>GeoServer is a Java-based OGC server. GeoLang replaces it with <strong>Fenestra</strong> (OGC gateway) + <strong>Ptolemy</strong> (feature store).</p>
 <div class="card">

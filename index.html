@@ -15,6 +15,7 @@
         <div class="nav-links">
             <a href="/quick-start/">Quick start</a>
             <a href="#who">Who uses it</a>
+            <a href="#porting">Coming from another GIS</a>
             <a href="#projects">Projects</a>
             <a href="/docs/">Developer docs</a>
             <a class="nav-source" href="https://github.com/GeoLang">GitHub</a>
@@ -56,6 +57,37 @@
                     <p><strong>Developers and teams that host for an organisation.</strong> Run map, tile, routing and geocoding services on your own servers.</p>
                 </article>
             </div>
+        </div>
+    </section>
+
+    <section id="porting" aria-labelledby="porting-title">
+        <div class="container">
+            <h2 id="porting-title">Coming from another GIS</h2>
+            <p>Bring the projects you already have.</p>
+            <ul class="capability-grid">
+                <li class="feature-card">
+                    <h3>QGIS</h3>
+                    <p>Drop a project and its data files on the map. Layers open with their order, colours, classes and labels, and the map opens at your saved view.</p>
+                    <p>A report lists what was not carried over, layer by layer.</p>
+                    <p class="capability-link"><a href="/docs/migration.html#open-a-project">Open a project</a> · <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/reference.md#projects-of-other-gis-programs">What is read from a project</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>ArcGIS</h3>
+                    <p>Open ArcGIS Pro projects and maps, and web maps from ArcGIS Online. Shapefiles, file geodatabases and rasters open with them.</p>
+                    <p>A report lists what was not carried over, layer by layer.</p>
+                    <p class="capability-link"><a href="/docs/migration.html#open-a-project">Open a project</a> · <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/reference.md#projects-of-other-gis-programs">What is read from a project</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>GeoServer</h3>
+                    <p>Move your layers to a versioned database, and serve them over WMS, WFS and WMTS.</p>
+                    <p class="capability-link"><a href="/docs/migration.html#from-geoserver">Move from GeoServer</a></p>
+                </li>
+                <li class="feature-card">
+                    <h3>Cesium ion</h3>
+                    <p>Host your 3D tiles and terrain yourself instead of on Cesium ion. Upload your data to GeoLang, then change the server address and access token in your CesiumJS app.</p>
+                    <p class="capability-link"><a href="/tiletopia/#comparison">Compared with Cesium ion</a></p>
+                </li>
+            </ul>
         </div>
     </section>
 
