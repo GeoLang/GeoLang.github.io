@@ -50,6 +50,16 @@
 <img src="/quick-start/setup.png" class="setup-picture" width="480" height="538" alt="The setup page, with fields for an email, a password and a region, and the button Start GeoLang">
 </div>
 
+<h2 id="chat">Choose a model for the chat</h2>
+<p>GeoLang comes without a language model, so the chat does not answer until you add one. Everything else works without it.</p>
+<ol>
+<li>Press the gear at the top right to open <strong>Settings</strong>, and go to <strong>AI Model</strong>.</li>
+<li>For a provider, press <strong>Cloud API</strong>. Pick xAI or Anthropic under Preset, or Custom for any other provider with an OpenAI-compatible API, and paste your API key. The provider bills you for what the chat uses.</li>
+<li>For a model on your own computer, press <strong>Local</strong> and enter the address and the model name of your server. Write <code>host.docker.internal</code> in place of <code>localhost</code>, for example <code>http://host.docker.internal:8080/v1</code>.</li>
+<li>Press <strong>Save and use</strong>, then <strong>Chat</strong> at the top.</li>
+</ol>
+<p>With a provider, your questions and the data the chat reads to answer them are sent to that provider.</p>
+
 <h2>Try your kind of work</h2>
 <p>The sample data is in Monaco. Pick the part that fits you.</p>
 
@@ -63,7 +73,7 @@
 <li>Click a parcel in the list. The map goes there and shows its zoning, value and size.</li>
 <li>Open <strong>Analysis</strong>, then <strong>Travel Time</strong>. Press <strong>Set centre</strong>, click the map and press <strong>Draw service area</strong>.</li>
 </ol>
-<p>To ask questions in plain language, add a language model under <strong>Settings</strong>, <strong>AI Model</strong>. The chat can then rank a list of sites. Next: <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/real-estate.md">use your own parcels and sales</a>.</p>
+<p>To ask questions in plain language, <a href="#chat">choose a model for the chat</a> first. The chat can then rank a list of sites. Next: <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/real-estate.md">use your own parcels and sales</a>.</p>
 </div>
 <a href="/quick-start/travel-time.webp"><img src="/quick-start/travel-time.webp" width="1400" height="900" loading="lazy" alt="A map of Monaco with the area a car reaches in 5, 10 and 15 minutes in blue"></a>
 </div>
