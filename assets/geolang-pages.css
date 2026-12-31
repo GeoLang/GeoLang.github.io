@@ -314,3 +314,28 @@ tbody tr:last-child td { border-block-end: 0; }
     .nav-links a { padding-inline: .4rem; }
     .capability-grid, .project-groups, .code-section { grid-template-columns: 1fr; }
 }
+
+.task {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.task img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.task .setup-picture {
+    max-width: 24rem;
+    border: 0;
+}
+
+@media (min-width: 900px) {
+    .task {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}

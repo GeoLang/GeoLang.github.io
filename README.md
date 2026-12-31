@@ -16,9 +16,9 @@ site before the project page updates. To preview the full site locally, copy
 each project repository's `docs/` output to a directory named after the project
 under the preview root, alongside `assets/` and `docs/`.
 
-The home page links to the
-[self-hosted preview releases](https://github.com/GeoLang/viewtopia/releases).
-Each release archive ships its own setup README and Compose files.
+`quick-start/` describes `geolang.zip` of the latest
+[ViewTopia release](https://github.com/GeoLang/viewtopia/releases). Try its steps on a clean
+install when a release changes the setup page or the panels it names.
 
 ## License
 

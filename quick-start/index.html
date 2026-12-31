@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start | GeoLang</title>
+<meta name="description" content="Start GeoLang on your own computer, with sample data and a first task for each kind of work.">
+<link rel="stylesheet" href="/assets/geolang-pages.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+        <a class="site-brand" href="/">GeoLang</a>
+        <div class="nav-links">
+            <a href="/quick-start/" aria-current="page">Quick start</a>
+            <a href="/#who">Who uses it</a>
+            <a href="/docs/">Developer docs</a>
+            <a class="nav-source" href="https://github.com/GeoLang">GitHub</a>
+        </div>
+    </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+    <div class="hero-content container">
+        <h1><span>Quick start</span></h1>
+        <p class="hero-sub">Run all of GeoLang on your own computer, with sample data to try it on.</p>
+        <div class="hero-actions">
+            <a class="btn btn-accent" href="https://github.com/GeoLang/viewtopia/releases/latest/download/geolang.zip">Download GeoLang</a>
+        </div>
+    </div>
+</section>
+
+<section aria-labelledby="start">
+<div class="container article">
+<h2 id="start">Start GeoLang</h2>
+<div class="task">
+<div>
+<ol>
+<li>Install <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> and <a href="https://www.python.org/downloads/">Python</a>, and start Docker Desktop.</li>
+<li><a href="https://github.com/GeoLang/viewtopia/releases/latest/download/geolang.zip">Download GeoLang</a> and unpack the zip file.</li>
+<li>On Windows, double-click <code>geolang.py</code>. On a Mac or on Linux, open a terminal in the unpacked folder and run <code>python3 geolang.py</code>.</li>
+<li>A page opens in your browser. Choose an email and a password, and press <strong>Start GeoLang</strong>.</li>
+<li>When it is ready, press <strong>Open GeoLang</strong> and log in.</li>
+</ol>
+<p>The first start downloads about 3 GB. You need 8 GB of free memory and 20 GB of disk. The images are built for Intel and AMD processors.</p>
+<p>Everything runs on your computer, and only you can open it. To run it for others, see <a href="#developers">Apps and platforms</a>.</p>
+</div>
+<img src="/quick-start/setup.png" class="setup-picture" width="480" height="538" alt="The setup page, with fields for an email, a password and a region, and the button Start GeoLang">
+</div>
+
+<h2>Try your kind of work</h2>
+<p>The sample data is in Monaco. Pick the part that fits you.</p>
+
+<h3 id="places">Questions about a place</h3>
+<div class="task">
+<div>
+<p><strong>Find a property and see how far people get from it.</strong></p>
+<ol>
+<li>Open <strong>Plugins</strong>, then <strong>Real Estate</strong>. Under Parcels dataset, pick <strong>demo_parcels</strong>.</li>
+<li>Change Address to <strong>Owner Name</strong>, type <code>Harborview</code> and press <strong>Search</strong>.</li>
+<li>Click a parcel in the list. The map goes there and shows its zoning, value and size.</li>
+<li>Open <strong>Analysis</strong>, then <strong>Travel Time</strong>. Press <strong>Set centre</strong>, click the map and press <strong>Draw service area</strong>.</li>
+</ol>
+<p>To ask questions in plain language, add a language model under <strong>Settings</strong>, <strong>AI Model</strong>. The chat can then rank a list of sites. Next: <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/real-estate.md">use your own parcels and sales</a>.</p>
+</div>
+<a href="/quick-start/travel-time.webp"><img src="/quick-start/travel-time.webp" width="1400" height="900" loading="lazy" alt="A map of Monaco with the area a car reaches in 5, 10 and 15 minutes in blue"></a>
+</div>
+
+<h3 id="specialists">GIS and environmental analysis</h3>
+<div class="task">
+<div>
+<p><strong>Make a slope map from heights.</strong></p>
+<ol>
+<li>Open <strong>Analysis</strong>, then <strong>Raster tools</strong>.</li>
+<li>Under Raster, pick <strong>sample-heights.tif</strong>. Under Tool, pick <strong>Slope</strong>.</li>
+<li>Press <strong>Run</strong>. The slope map opens on the map, and you can download it as a GeoTIFF.</li>
+<li>Try <strong>Contour lines</strong> with a height of 50 m between two lines, or upload a GeoTIFF of your own.</li>
+</ol>
+<p>Next: <a href="https://github.com/GeoLang/viewtopia/blob/master/docs/reference.md#raster-tools">all raster tools</a>.</p>
+</div>
+<a href="/quick-start/slope.webp"><img src="/quick-start/slope.webp" width="1400" height="900" loading="lazy" alt="A slope map of the land behind Monaco, from blue for flat to yellow for steep"></a>
+</div>
+
+<h3 id="buildings">Buildings and infrastructure</h3>
+<div class="task">
+<div>
+<p><strong>Open a building model on the map and look inside.</strong></p>
+<ol>
+<li>Open <strong>Data</strong>, then <strong>Assets</strong>.</li>
+<li>Beside <strong>sample-building.ifc</strong>, press the globe. The building appears on the harbour.</li>
+<li>Press the button to its left, <strong>Elements</strong>, to see its storeys. Pick a storey, then <strong>Isolate</strong>.</li>
+<li>Press <strong>Upload and tile</strong> in Assets to add a model of your own.</li>
+</ol>
+<p>Next: <a href="/tiletopia/#bim">clash tests, quantities and model versions</a>.</p>
+</div>
+<a href="/quick-start/building.webp"><img src="/quick-start/building.webp" width="1400" height="900" loading="lazy" alt="The sample building on the harbour of Monaco, with the Assets panel beside it"></a>
+</div>
+
+<h3 id="developers">Apps and platforms</h3>
+<p><strong>Call the services from your own code.</strong></p>
+<p>Find an address and a driving route:</p>
+<pre><code>curl "http://localhost:5174/api/geocode/forward?q=Monte%20Carlo"
+curl "http://localhost:5174/api/route?from=43.7345,7.4203&amp;to=43.7397,7.4264&amp;profile=car"</code></pre>
+<p>Get a token with your email and password, then list your files:</p>
+<pre><code>curl http://localhost:5174/api/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"you@example.com","password":"your password"}'
+curl http://localhost:5174/api/v1/assets -H 'Authorization: Bearer the-token'</code></pre>
+<p>To set it up on a server, give it the address people open:</p>
+<pre><code>python3 geolang.py install --email you@example.com --address https://maps.example.com</code></pre>
+<p>Read <a href="https://github.com/GeoLang/viewtopia/blob/master/release-bundle/README.md#on-a-server">On a server</a> first. Next: <a href="/docs/#api">API reference</a>.</p>
+
+<h2>Stop, update or remove it</h2>
+<p>Run <code>geolang.py</code> again to stop or start GeoLang. The <a href="https://github.com/GeoLang/viewtopia/blob/master/release-bundle/README.md#update">README in the zip</a> has the steps to update or remove it.</p>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner container">
+        <div>
+<p>&copy; 2026 Grok Image Compression Inc.</p>
+        </div>
+        <div class="footer-links">
+            <a href="/#projects">All projects</a>
+            <a href="https://github.com/GeoLang/viewtopia/blob/master/LICENSE">License</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

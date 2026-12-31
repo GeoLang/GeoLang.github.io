@@ -274,9 +274,9 @@ cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
 <li>GitHub Actions builds binaries and creates a GitHub Release</li>
 </ol>
 <h3>Docker</h3>
-<pre><code># Self-hosted preview: download geolang-platform-&lt;tag&gt;.tar.gz
-# from ViewTopia Releases and follow the README inside the archive.
-# Its Compose files specify the versions and services in that release.
+<pre><code># The whole platform from published images, from the unpacked geolang.zip,
+# see https://geolang.github.io/quick-start/
+python3 geolang.py
 
 # Build any server component
 docker build -t geolang/ptolemy:latest -f Dockerfile .
