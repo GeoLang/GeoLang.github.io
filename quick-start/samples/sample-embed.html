@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A map on your own page</title>
+<style>
+body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif; }
+iframe { width: 100%; height: 30rem; margin-top: 1rem; border: 1px solid #999; }
+</style>
+</head>
+<body>
+<h1>A map on your own page</h1>
+<button data-lng="7.4256" data-lat="43.7347" data-zoom="15">Harbour</button>
+<button data-lng="7.4197" data-lat="43.7306" data-zoom="16">Old town</button>
+<iframe title="Map" src="https://geolang.github.io/viewtopia/app/?embed=1#cam=7.4225,43.7360,4000,0,-90&amp;renderer=maplibre"></iframe>
+<script>
+const map = document.querySelector('iframe');
+for (const button of document.querySelectorAll('button')) {
+  button.addEventListener('click', () => {
+    const { lng, lat, zoom } = button.dataset;
+    map.contentWindow.postMessage(
+      { type: 'viewtopia:flyTo', lng: Number(lng), lat: Number(lat), zoom: Number(zoom) },
+      'https://geolang.github.io',
+    );
+  });
+}
+</script>
+</body>
+</html>
